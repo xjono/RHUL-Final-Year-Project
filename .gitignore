@@ -17,7 +17,7 @@
 .history
 .ionide
 
-### Some examples mentioned in the FYP gitlab_rules.html
+### Some examples mentioned in the FYP gitlab_rules.html ###
 node_modules
 target
 *.class
