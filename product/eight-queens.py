@@ -7,11 +7,11 @@ Goal: Place 8 queens on a chessboard so that none "attack/threaten" each other.
 import numpy as np
 
 # Chess board size which is also the target number of queens to be placed on the board
-grid = 8
+cell_num = 8
+queens_placed = 0
 
 def main():
-    board = np.zeros((N, N), dtype=int)
-    queens_placed = 0
+    board = np.zeros((cell_num, cell_num), dtype=int)
 
     # Sudo code to plan
 
@@ -25,8 +25,25 @@ def main():
     # go back to step 2 if queens placed != 8
     # end loop if queens placed = 8   
 
-    while (queens_placed != grid):
-        print()
+    #board[0,0] = 1 (the queen is placed in the top left)
+    # so I will approach this by traversing left to right each rown and going down each row starting from the left most col (X, 0))
+
+    # I think I need temporary x and y coordinates to traverse the board AND for the previous queens coordinates
+
+    #while (queens_placed != cell_num):
+    
+    temp_x, temp_y = 0, 0
+    count = place_queen(board, temp_x, temp_y, queens_placed)
+    print(board)
+    print(count)
+
+def place_queen(board: np.ndarray, x: int, y: int, queens_placed): # This could return the queens coords to save them for later
+    board[x,y] = 1
+    queens_placed += 1
+    return queens_placed
+
+#def remove_queen():
+
 
 if __name__ == "__main__":
     main()
