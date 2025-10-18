@@ -3,6 +3,11 @@
 ### Jonathan Martin
 
 ---
+18/10/25
+
+I had initially hoped to make another commit earlier this week to work more on the 8 queens problem. However, I had two summative quizzes on Friday taking most of my time. I will dedicate time to the problem this weekend instead. I feel I have a strong understanding of the problem and solution, I simply need to focus on its implementation.
+
+---
 15/10/25
 
 Today I am planning on tackling one of the proof of concept coding tasks for my Final Year Project, "solving the 8 queens problem". I play chess as a hobby and have heard of the puzzle already so I know the fundamentals. I have also studied backtracking before so I will need to learn how to apply my knowledge in terms of code. I plan to try set a Supervisor meeting for early next week to quickly discuss about my Project Plan Feedback and some small queries on the Early Deliverables. 
