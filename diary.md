@@ -3,6 +3,16 @@
 ### Jonathan Martin
 
 ---
+19/10/26
+
+Completed my first solution to the 8 queens problem today! I realized my initial iterative approach introduced complexity and complications, which then allowed me to try out a solution using recursion that worked out in my favor. The process also helped me work through the details of my solution: 
+- Simplifying my is_safe() function by removing the unnecessary checks for queens
+- Fixing my backtracking step, which was initially faulty due to incorrect logic 
+- The occasional confusion with my column and row indices
+
+This has also led me to think how there are ways to improve this solution, which I will mention to my supervisor. Some examples being: printing out all the solutions, changing the size of the board, making it look more human readable etc.. 
+
+---
 18/10/25
 
 I had initially hoped to make another commit earlier this week to work more on the 8 queens problem. However, I had two summative quizzes on Friday taking most of my time. I will dedicate time to the problem this weekend instead. I feel I have a strong understanding of the problem and solution, I simply need to focus on its implementation.
