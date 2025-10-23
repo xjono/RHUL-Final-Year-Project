@@ -3,6 +3,26 @@
 ### Jonathan Martin
 
 ---
+19/10/26
+
+Completed my first solution to the 8 queens problem today! I realized my initial iterative approach introduced complexity and complications, which then allowed me to try out a solution using recursion that worked out in my favor. The process also helped me work through the details of my solution: 
+- Simplifying my is_safe() function by removing the unnecessary checks for queens
+- Fixing my backtracking step, which was initially faulty due to incorrect logic 
+- The occasional confusion with my column and row indices
+
+This has also led me to think how there are ways to improve this solution, which I will mention to my supervisor. Some examples being: printing out all the solutions, changing the size of the board, making it look more human readable etc.. 
+
+---
+18/10/25
+
+I had initially hoped to make another commit earlier this week to work more on the 8 queens problem. However, I had two summative quizzes on Friday taking most of my time. I will dedicate time to the problem this weekend instead. I feel I have a strong understanding of the problem and solution, I simply need to focus on its implementation.
+
+---
+15/10/25
+
+Today I am planning on tackling one of the proof of concept coding tasks for my Final Year Project, "solving the 8 queens problem". I play chess as a hobby and have heard of the puzzle already so I know the fundamentals. I have also studied backtracking before so I will need to learn how to apply my knowledge in terms of code. I plan to try set a Supervisor meeting for early next week to quickly discuss about my Project Plan Feedback and some small queries on the Early Deliverables. 
+
+---
 07/10/25
 
 This week I will be mainly focusing on working on my Project Plan, which is due the 10/10. I am also familiarising myself with GitLab and Git again and aiming to keep my branch and commit names clear and concise. In addition, I'm continuing to narrow down the main game/puzzle ideas for my FYP while doing some research on the "Early Deliverables" to stay on track. 
