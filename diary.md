@@ -3,7 +3,12 @@
 ### Jonathan Martin
 
 ---
-19/10/26
+23/10/25
+
+Earlier this week we recieved the project plan feedback and I will make notes on areas to improve for my next supervisor meeting set next monday the 27/10. Overall I agree with the feedback, some specifics being I need to look at more resources and defenitely should not delay on starting the literature review (Reports) as this will help a great amount in working on my FYP topic. I will mainly aim this week to work on some of the reports as they will directly help with brainstorming my FYP and keep me on track with my Project Plan timeline. 
+
+---
+19/10/25
 
 Completed my first solution to the 8 queens problem today! I realized my initial iterative approach introduced complexity and complications, which then allowed me to try out a solution using recursion that worked out in my favor. The process also helped me work through the details of my solution: 
 - Simplifying my is_safe() function by removing the unnecessary checks for queens
