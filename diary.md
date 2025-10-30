@@ -3,6 +3,11 @@
 ### Jonathan Martin
 
 ---
+30/10/2025
+
+This week has been productive for the literature review. I've been researching about most of the early deliverables and documenting design patterns for AI and search, backtracking, and recursion. These topics have been straightforward because of some initial research I did on them to begin with during my FYP planning, and I'm ensuring they are tied in well with it. My aim is to carry on working on the reports this week and follow my timeline, this week being draft my FYP report and carrying on from the previous week to try tie any useful research back to my FYP.
+
+---
 28/10/2025
 
 Yesterday I was late to my second supervisor meeting but was lucky that he did not have any meetings later so we managed to still talk about my project plan feedback and overall thoughts on my final year project. We talked about my timeline how it has good weekly granularity for early deliverables and how I should make sure to follow it well to ensure a smooth working flow. We highlighted the importance of the reports and meeting the criteria with each early deliverable as they would be crucial to my interim report and how they are designed to help with my final year project. We talked about some AI strategies for sudoku and talked about the defenition of these strategies, how they are applicable to many solutions by just changing the rules and environment. We mentioned a couple being backtracking and recursion with heuristics, CSP, A* search etc. 
