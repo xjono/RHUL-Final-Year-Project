@@ -2,6 +2,12 @@
 ## Playing Games and Solving Puzzles with AI
 ### Jonathan Martin
 
+
+---
+10/11/2025
+
+This week following my project plan I will be further exploring my FYP concept. So far the early deliverables have been very helpful with brainstorming how to execute my FYP and are covering relevant important topics. I do have some backlog to deal with from week 6 because of unexpected events and important deadlines for other modules so will address those in this weeks logs. 
+
 ---
 06/11/2025
 
