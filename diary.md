@@ -3,6 +3,15 @@
 ### Jonathan Martin
 
 ---
+06/11/2025
+
+Just pushed my initial attempt at making a simple GUI for my Sudoku solver! It doesn't feel like much, but it's definitely a start. This week has been quite busy with other modules and recently I've been using my physical diary much more to take down small notes of ideas and plans I have for my FYP. Some pages cover the simple gui proof of concept and how to tackle it. 
+
+I will be making sure to document my choices in my report, including my conclusion to use PySide6 to develop my Sudoku application. I am making sure to list its pros and cons and aim to slowly learn about it, as it is a very powerful library (being a python binding of the C++ based Qt framework). This proof of concept will also link to the literature review as I am looking into the Model Control View (MVC) design pattern, which may be optimal in my use case. This is going to be important as it will be the base for my Sudoku solver view and I definitely want this to be universal and work with all my "solvers". 
+
+I am aiming to stay on track with my project plan and will most likely use the rest of this week to focus on looking into CSP and the other proof of concepts 
+
+---
 30/10/2025
 
 This week has been productive for the literature review. I've been researching about most of the early deliverables and documenting design patterns for AI and search, backtracking, and recursion. These topics have been straightforward because of some initial research I did on them to begin with during my FYP planning, and I'm ensuring they are tied in well with it. My aim is to carry on working on the reports this week and follow my timeline, this week being draft my FYP report and carrying on from the previous week to try tie any useful research back to my FYP.
