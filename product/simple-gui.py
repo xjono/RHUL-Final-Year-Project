@@ -1,61 +1,119 @@
 import sys
 import numpy as np
 from PySide6.QtWidgets import (
-    QApplication, QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit
+    QApplication, QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton
 )
-from PySide6.QtGui import QFont
+from PySide6.QtGui import QFont, QIntValidator
 from PySide6.QtCore import Qt, QSize 
 
 font = QFont("Inter", 18, QFont.Weight.Bold)
+solve_font = QFont("Inter", 14, QFont.Weight.Bold)
+
+class SudokuCell(QLineEdit):
+    def __init__(self, row, col):
+        super().__init__()
+        self.row = row
+        self.col = col
+        self.setFixedSize(QSize(40,40))
+        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.setMaxLength(1)
+        self.setFont(font)
+        self.setValidator(QIntValidator(1,9))
+
+        self.setStyleSheet(self.get_cell_style())
+    
+    def get_cell_style(self):
+        border_top = "2px solid #D0D0D0"
+        border_right = "2px solid #D0D0D0"
+        border_bottom = "2px solid #D0D0D0"
+        border_left = "2px solid #D0D0D0"
+        
+        if self.col in (2, 5):
+            border_right = "3px solid #333333"
+            
+        if self.row in (2, 5):
+            border_bottom = "3px solid #333333"
+
+        block_row = self.row // 3
+        block_col = self.col // 3
+
+        if (block_row + block_col) % 2 == 0:
+            background_color = "#FFFFD2" 
+        else:
+            background_color = "#FFFFFF"
+                
+
+        return f"""
+            QLineEdit {{
+                padding: 0px;
+                background-color: {background_color};
+                color: #333333;
+                text-align: center;
+                border-top: {border_top};
+                border-right: {border_right};
+                border-bottom: {border_bottom};
+                border-left: {border_left};
+                margin: -1px;
+            }}
+            QLineEdit:hover {{
+                background-color: #C2E0FF;
+            }}
+        """
 
 class SudokuBoard(QWidget):
     def __init__(self):
         super().__init__()
-        self.cells = np.empty((9,9), dtype=object)
-        self.init_board()
-    
-    def init_board(self):
-        
+        self.cells = {}
+        self.init_board_layout()
+
+    def init_board_layout(self):
         grid_layout = QGridLayout(self)
         grid_layout.setSpacing(0)
-        
-        cell_style_base = "QLineEdit { \
-            font-size: 18pt; \
-            font-weight: bold; \
-            text-align: center; \
-            border: 1px solid #C0C0C0; \
-            padding: 5px; \
-            height: 35px; \
-            width: 35px; \
-        }"
-        self.setStyleSheet(cell_style_base)
+        grid_layout.setContentsMargins(0, 0, 0, 0,)
 
         for row in range(9):
             for col in range(9):
-                cell = QLineEdit()
-                cell.setAlignment(Qt.AlignmentFlag.AlignCenter)
-                cell.setMaxLength(1)
+                cell = SudokuCell(row, col)
                 grid_layout.addWidget(cell, row, col)
-                self.cells[row, col] = cell
+                self.cells[(row, col)] = cell # store the references to the cells (later needed to add solutions/let solvers work)
 
-
+        self.setLayout(grid_layout)
 
 class SudokuWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Sudoku GUI")
-        self.setMinimumSize(QSize(300,300))
+        self.setMinimumSize(QSize(500,500))
+        
         self.board = SudokuBoard()
+        
         container = QWidget()
-        container_layout = QGridLayout(container)
-        container_layout.addWidget(self.board, 0, 0, alignment=Qt.AlignmentFlag.AlignCenter)
-        self.setCentralWidget(container)
+        main_layout = QGridLayout(container)
+        main_layout.setSpacing(20)
+        main_layout.addWidget(self.board, 0, 0, alignment=Qt.AlignmentFlag.AlignCenter)
+        
+        self.solve_button = QPushButton("Solve")
+        self.solve_button.setFont(solve_font)
+        self.solve_button.setFixedSize(150, 45)
+        self.solve_button.setStyleSheet("""
+            QPushButton {
+                background-color: #4CAF50; 
+                color: white; 
+                border-radius: 8px; 
+                border: none;
+                padding: 10px 20px;
+            }
+            QPushButton:hover {
+                background-color: #45A049;
+            }
+            QPushButton:pressed {
+                background-color: #3E8E41;
+            }
+        """)
 
-        #test_label = QLabel("sudoku!")
-        #test_label.setFont(font)
-        #test_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        #test_label.setStyleSheet("color: #000000;")
-        #self.setCentralWidget(test_label)
+        main_layout.addWidget(self.solve_button, 1, 0, alignment=Qt.AlignmentFlag.AlignCenter)
+
+        self.setCentralWidget(container)
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
