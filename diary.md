@@ -2,6 +2,11 @@
 ## Playing Games and Solving Puzzles with AI
 ### Jonathan Martin
 
+---
+11/11/2025
+
+The Sudoku GUI has been successfully improved. I still have some changes in mind such as some minor styling, adding a clear board button and generate board button. The GUI is an important component to my project as it will be the first visual component and display the various solvers I will code. Being in the first stage of my project I want to ensure that the board has all the main fundamentals and is functional. Minor adjustments are to be expected throughout the timeline. 
+
 
 ---
 10/11/2025
