@@ -1,7 +1,6 @@
 import sys
-import numpy as np
 from PySide6.QtWidgets import (
-    QApplication, QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton
+    QApplication, QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton, QHBoxLayout
 )
 from PySide6.QtGui import QFont, QIntValidator
 from PySide6.QtCore import Qt, QSize 
@@ -79,6 +78,10 @@ class SudokuBoard(QWidget):
 
         self.setLayout(grid_layout)
 
+    def clear_board(self):
+        for cell in self.cells.values():
+            cell.clear()
+
 class SudokuWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -92,6 +95,11 @@ class SudokuWindow(QMainWindow):
         main_layout.setSpacing(20)
         main_layout.addWidget(self.board, 0, 0, alignment=Qt.AlignmentFlag.AlignCenter)
         
+        button_container = QWidget()
+        button_layout = QHBoxLayout(button_container)
+        button_layout.setContentsMargins(0,0,0,0)
+        button_layout.setSpacing(15)
+
         self.solve_button = QPushButton("Solve")
         self.solve_button.setFont(solve_font)
         self.solve_button.setFixedSize(150, 45)
@@ -111,7 +119,31 @@ class SudokuWindow(QMainWindow):
             }
         """)
 
-        main_layout.addWidget(self.solve_button, 1, 0, alignment=Qt.AlignmentFlag.AlignCenter)
+        self.clear_button = QPushButton("Clear")
+        self.clear_button.setFont(solve_font)
+        self.clear_button.setFixedSize(150, 45)
+        self.clear_button.setStyleSheet("""
+            QPushButton {
+                background-color: #FF2E2E; 
+                color: white; 
+                border-radius: 8px; 
+                border: none;
+                padding: 10px 20px;
+            }
+            QPushButton:hover {
+                background-color: #FF0000;
+            }
+            QPushButton:pressed {
+                background-color: #A30000;
+            }
+        """)
+
+        button_layout.addWidget(self.solve_button)
+        button_layout.addWidget(self.clear_button)
+
+        main_layout.addWidget(button_container, 1, 0, alignment=Qt.AlignmentFlag.AlignCenter)
+
+        self.clear_button.clicked.connect(self.board.clear_board)
 
         self.setCentralWidget(container)
 
