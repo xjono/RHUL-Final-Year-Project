@@ -3,6 +3,19 @@
 ### Jonathan Martin
 
 ---
+14/11/2025
+
+Today I will be focusing on working on the last proof of concept which is solving a simple example of my final year project puzzle. I may be getting ahead of myself with researching the puzzle and its variations as this is a future goal I have in mind but this is definitely valuable for this proof of concept. The way I want to make a simple version of sudoku is by either having a puzzle with very few missing cells (straight forward) or shrink the grid to reduce the range of numbers. This logic may not directly suggest that the puzzle is "simpler" if talking about the difficulty but could mean it is less computationally intense for a solver. It can also be reversed and it has been interesting to come across these other variations, some being proportionally bigger and some also showcasing that the grid does not need to consist of perfect squares. 
+
+With the amount of puzzle variations there are I will need to plan which can be suitable and how to display those on my gui. I also need to take into consideration a very important factor with any of these puzzles and it is how to deal with their solution. In the near future I want to further develop the gui I have as I want to add a feature that: 
+- Allows the user to input their puzzle 
+- Or display a random puzzle from a static library 
+- Or randomly generate them
+
+In all these cases the end state can be that there is no solution, or there is a single solution or there are multiple solutions (could have a pop-up or message to display these states). There are many ways a puzzle can lead to having multiple solutions. One I learned about is called a "Deadly pattern" which states that there can be a state with an interchangeable pattern. This can lead to having multiple slight variations, all leading to a valid solution. 
+
+
+---
 11/11/2025
 
 The Sudoku GUI has been successfully improved. I still have some changes in mind such as some minor styling, adding a clear board button and generate board button. The GUI is an important component to my project as it will be the first visual component and display the various solvers I will code. Being in the first stage of my project I want to ensure that the board has all the main fundamentals and is functional. Minor adjustments are to be expected throughout the timeline. 
