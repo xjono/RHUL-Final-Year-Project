@@ -3,6 +3,12 @@
 ### Jonathan Martin
 
 ---
+17/11/2025
+
+I noticed that in a previous diary log (10/11) I mentioned and covered contents for this weeks Project Plan topic. Last friday I mentioned some of those extensions but I will need to prioritise important features and the key concepts. Thankfully this only means I am slightly ahead of schedule but I still need to push the last proof of concept. Unfortunately this period is quite busy with deadlines for my other modules and plan to spend more time on my FYP in the second half of this week.   
+
+
+---
 14/11/2025
 
 Today I will be focusing on working on the last proof of concept which is solving a simple example of my final year project puzzle. I may be getting ahead of myself with researching the puzzle and its variations as this is a future goal I have in mind but this is definitely valuable for this proof of concept. The way I want to make a simple version of sudoku is by either having a puzzle with very few missing cells (straight forward) or shrink the grid to reduce the range of numbers. This logic may not directly suggest that the puzzle is "simpler" if talking about the difficulty but could mean it is less computationally intense for a solver. It can also be reversed and it has been interesting to come across these other variations, some being proportionally bigger and some also showcasing that the grid does not need to consist of perfect squares. 
