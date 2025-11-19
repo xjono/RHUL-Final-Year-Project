@@ -3,6 +3,12 @@
 ### Jonathan Martin
 
 ---
+19/11/2025
+
+Today I attended the Final Year Project lecture which covered what our FYP presentations would be about. They are 10 minutes long with 8 minutes presenting and 2 minutes to answering any questions asked. I'm looking forward as I like presenting and want to improve in it, making sure I am clear in what I am explaining and cover the necessary content without overdoing the slides. This reminds me about the overall interim deadline which I will be taking very seriously. I plan on looking at the marking grid for it and make a checklist. I will aim to tick all the boxes in order to make sure I am covering all the content necessary for a good report. 
+
+
+---
 17/11/2025
 
 I noticed that in a previous diary log (10/11) I mentioned and covered contents for this weeks Project Plan topic. Last friday I mentioned some of those extensions but I will need to prioritise important features and the key concepts. Thankfully this only means I am slightly ahead of schedule but I still need to push the last proof of concept. Unfortunately this period is quite busy with deadlines for my other modules and plan to spend more time on my FYP in the second half of this week.   
