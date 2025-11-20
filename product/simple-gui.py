@@ -1,4 +1,5 @@
 import sys
+import random
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton, QHBoxLayout
 )
@@ -82,6 +83,12 @@ class SudokuBoard(QWidget):
         for cell in self.cells.values():
             cell.clear()
 
+    def generate_random_numbers(self): #self.cells[y,x].setText("Z")
+        self.clear_board()
+        for cell in self.cells.values():
+            if random.random() < 0.25: # each cell has a 25% chance of being set a number
+                cell.setText(f"{random.randint(1,9)}")
+
 class SudokuWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -138,12 +145,33 @@ class SudokuWindow(QMainWindow):
             }
         """)
 
+        self.generate_button = QPushButton("Generate")
+        self.generate_button.setFont(solve_font)
+        self.generate_button.setFixedSize(150, 45)
+        self.generate_button.setStyleSheet("""
+            QPushButton {
+                background-color: #4169E1; 
+                color: white; 
+                border-radius: 8px; 
+                border: none;
+                padding: 10px 20px;
+            }
+            QPushButton:hover {
+                background-color: #214CCE;
+            }
+            QPushButton:pressed {
+                background-color: #1E46BD;
+            }
+        """)
+
         button_layout.addWidget(self.solve_button)
         button_layout.addWidget(self.clear_button)
+        button_layout.addWidget(self.generate_button)
 
         main_layout.addWidget(button_container, 1, 0, alignment=Qt.AlignmentFlag.AlignCenter)
 
         self.clear_button.clicked.connect(self.board.clear_board)
+        self.generate_button.clicked.connect(self.board.generate_random_numbers)
 
         self.setCentralWidget(container)
 
