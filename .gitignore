@@ -6,8 +6,11 @@
 !.vscode/extensions.json
 !.vscode/*.code-snippets
 
-# Local History for Visual Studio Code
+### Local History for Visual Studio Code ###
 .history/
+
+### Virtual Environment ###
+myenv/
 
 # Built Visual Studio Code Extensions
 *.vsix
