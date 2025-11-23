@@ -3,6 +3,12 @@
 ### Jonathan Martin
 
 ---
+23/11/2025
+
+Week 8 is ending and the Interim Report deadline is approaching. Following this week's plan to further explore my project, I have planned out the code structure for my FYP and the last proof of concept. Since this final proof of concept significantly ties in my FYP, I will ensure it is up to standard so that it can be used for my Final Report as well. I am going to split my project code into the Sudoku Puzzle core logic, its GUI and the solvers I will be comparing. Using this approach I plan to then make sure I can easily track their performance to compare and document. My aim with the puzzles is to have a variety of options to use, either having a large static quantity to use or possibly extending this to generate my own puzzles. When assessing the solvers effectiveness, keeping track of statistics such as time taken, mistakes made, etc.. is important.
+
+
+---
 19/11/2025
 
 Today I attended the Final Year Project lecture which covered what our FYP presentations would be about. They are 10 minutes long with 8 minutes presenting and 2 minutes to answering any questions asked. I'm looking forward as I like presenting and want to improve in it, making sure I am clear in what I am explaining and cover the necessary content without overdoing the slides. This reminds me about the overall interim deadline which I will be taking very seriously. I plan on looking at the marking grid for it and make a checklist. I will aim to tick all the boxes in order to make sure I am covering all the content necessary for a good report. 
