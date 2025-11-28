@@ -3,6 +3,12 @@
 ### Jonathan Martin
 
 ---
+28/11/2025
+
+This week has been a bit intense with coursework and modules but I am almost finished with the development of my FYP before the code freeze next week. My last task is to sync my sudoku board and solver logic with my gui to show them visually in action. I will also be focusing on my report to make sure it is in good shape for the interim deadline. I have emailed my supervisor to see if he would be able to give me feedback and we are going to meet monday next week to discuss this. I have been working on a UML diagram to illustrate my project and slowly working on my README to give instructions on how to run my project. I have in fact printed it out and want to go through it with my supervisor to address any issues/missed points. My thought for printing it physically is so it will be easy to spot any steps that are more complex and make notes to fix them!
+
+
+---
 23/11/2025
 
 Week 8 is ending and the Interim Report deadline is approaching. Following this week's plan to further explore my project, I have planned out the code structure for my FYP and the last proof of concept. Since this final proof of concept significantly ties in my FYP, I will ensure it is up to standard so that it can be used for my Final Report as well. I am going to split my project code into the Sudoku Puzzle core logic, its GUI and the solvers I will be comparing. Using this approach I plan to then make sure I can easily track their performance to compare and document. My aim with the puzzles is to have a variety of options to use, either having a large static quantity to use or possibly extending this to generate my own puzzles. When assessing the solvers effectiveness, keeping track of statistics such as time taken, mistakes made, etc.. is important.
