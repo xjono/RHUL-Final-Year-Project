@@ -3,8 +3,8 @@ Testing the backtracking algorithm.
 """
 
 import pytest
-from product.core.sudoku_board import SudokuBoard
-from product.solvers.backtracking import BackTrackingSolver
+from core.sudoku_board import SudokuBoard
+from solvers.backtracking import BackTrackingSolver
 
 
 def test_backtracking_very_easy_solve():

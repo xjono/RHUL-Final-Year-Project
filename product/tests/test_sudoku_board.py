@@ -4,7 +4,7 @@ Testing the sudoku board logic.
 
 import numpy as np
 import pytest
-from product.core.sudoku_board import SudokuBoard
+from core.sudoku_board import SudokuBoard
 
 
 def test_board_initialisation():
