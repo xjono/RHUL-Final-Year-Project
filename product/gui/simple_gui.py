@@ -5,10 +5,13 @@ GUI component for my Final year Project.
 
 import random
 from PySide6.QtWidgets import (
-    QApplication, QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton, QHBoxLayout
+    QApplication, QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton, QHBoxLayout, QMessageBox
 )
 from PySide6.QtGui import QFont, QIntValidator
 from PySide6.QtCore import Qt, QSize
+
+from core.sudoku_board import SudokuBoard as BackendSudokuBoard
+from solvers.backtracking import BackTrackingSolver
 
 font = QFont("Inter", 18, QFont.Weight.Bold)
 button_font = QFont("Inter", 14, QFont.Weight.Bold)
@@ -84,7 +87,7 @@ class SudokuCell(QLineEdit):
         """
 
 
-class SudokuBoard(QWidget):
+class SudokuBoardWidget(QWidget):
     """
     Creates the Sudoku Board puzzle with the SudokuCell class.
 
@@ -94,7 +97,7 @@ class SudokuBoard(QWidget):
 
     def __init__(self):
         """
-        Initialise the SudokuBoard object.
+        Initialise the SudokuBoardWidget object.
         """
 
         super().__init__()
@@ -103,7 +106,7 @@ class SudokuBoard(QWidget):
 
     def init_board_layout(self):
         """
-        Initialise the SudokuBoard layout using the SudokuCell.
+        Initialise the SudokuBoardWidget layout using the SudokuCell.
         """
 
         grid_layout = QGridLayout(self)
@@ -137,6 +140,56 @@ class SudokuBoard(QWidget):
             if random.random() < 0.25:  # each cell has a 25% chance of being set a number
                 cell.setText(f"{random.randint(1, 9)}")
 
+    def display_puzzle(self, board_data):
+        """
+        Function to display the sudoku puzzle on the gui.
+
+        Args:
+            board_data (numpy.ndarray): a sudoku puzzle preset
+        """
+
+        for row in range(9):
+            for col in range(9):
+                value = board_data[row][col]
+                if value != 0:  # with this condition it will only display the already existing numbers
+                    self.cells[(row, col)].setText(str(value))
+                else:
+                    self.cells[(row, col)].clear()
+
+    def get_puzzle_data(self):
+        """
+        This function is responsible to get all the values from the current board shown in the GUI to use in the backend.
+        """
+        board_data = []  # creates an all zero empty grid
+        for i in range(9):
+            row = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+            board_data.append(row)
+
+        for (row, col), cell in self.cells.items():
+            if cell.text().isdigit():
+                board_data[row][col] = int(cell.text())
+
+        return board_data
+
+    def generate_static_template(self):
+        """
+        Helper function to generate a static sudoku puzzle to test with (need to look into how to store/generate puzzles)
+        """
+        self.clear_board()
+
+        sudoku_puzzle = [
+            [6, 5, 9, 0, 1, 0, 2, 8, 0],
+            [1, 0, 0, 0, 5, 0, 0, 3, 0],
+            [2, 0, 0, 8, 0, 0, 0, 1, 0],
+            [0, 0, 0, 1, 3, 5, 0, 7, 0],
+            [8, 0, 0, 9, 0, 0, 0, 0, 2],
+            [0, 0, 3, 0, 7, 8, 6, 4, 0],
+            [3, 0, 2, 0, 0, 9, 0, 0, 4],
+            [0, 0, 0, 0, 0, 1, 8, 0, 0],
+            [0, 0, 8, 7, 6, 0, 0, 0, 0]
+        ]
+        self.display_puzzle(sudoku_puzzle)
+
 
 class SudokuWindow(QMainWindow):
     """
@@ -155,7 +208,7 @@ class SudokuWindow(QMainWindow):
         self.setWindowTitle("Sudoku GUI")
         self.setMinimumSize(QSize(500, 500))
 
-        self.board = SudokuBoard()
+        self.board = SudokuBoardWidget()
 
         container = QWidget()
         main_layout = QGridLayout(container)
@@ -234,6 +287,23 @@ class SudokuWindow(QMainWindow):
 
         self.clear_button.clicked.connect(self.board.clear_board)
         self.generate_button.clicked.connect(
-            self.board.generate_random_numbers)
+            self.board.generate_static_template)
+        self.solve_button.clicked.connect(self.run_solver)
 
         self.setCentralWidget(container)
+
+    def run_solver(self):
+        gui_data = self.board.get_puzzle_data()
+        backend_board = BackendSudokuBoard(gui_data)
+
+        if not backend_board.is_valid_board():
+            QMessageBox.warning(
+                self, "ERROR", "This puzzle cannot be solved! There is an already existing duplicate")
+            return
+
+        solver = BackTrackingSolver()
+        if solver.solve(backend_board):
+            solved_grid = backend_board.get_grid().tolist()
+            self.board.display_puzzle(solved_grid)
+        else:
+            QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
