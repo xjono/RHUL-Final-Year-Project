@@ -5,7 +5,7 @@ Python script to run the GUI component.
 
 import sys
 from PySide6.QtWidgets import QApplication
-from simple_gui import SudokuWindow
+from gui.simple_gui import SudokuWindow
 
 
 def launch_app():
