@@ -3,7 +3,7 @@ This file contains the logic to solving a sudoku puzzle using backtracking and r
 """
 
 
-from product.core.sudoku_board import *
+from core.sudoku_board import *
 
 
 class BackTrackingSolver():
