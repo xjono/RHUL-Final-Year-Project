@@ -32,7 +32,7 @@ class SudokuBoard:
             col (int): the chosen column
             chosen_num (int): possible candidate for the puzzle
 
-        Returns;
+        Returns:
             bool: if the move is valid
         """
         # checks the row to see if chosen_num is already present
@@ -45,7 +45,7 @@ class SudokuBoard:
 
         # checks the inner 3x3 box if the chosen_num already exists
         box_row = (row // 3) * 3
-        box_col = (col // 3) * row
+        box_col = (col // 3) * 3
 
         inner_box = self.grid[box_row: box_row + 3, box_col: box_col + 3]
 
@@ -53,6 +53,27 @@ class SudokuBoard:
             return False
 
         # if none of the above returned false then that means it is a valid move
+        return True
+
+    def is_valid_board(self):
+        """
+        Helper function to validate the whole board. 
+        It will go through every existing value, temporarily remove it and see if it was a valid placement.
+
+        Returns:
+            bool: if the board is valid
+        """
+        for row in range(9):
+            for col in range(9):
+                num = self.grid[row, col]
+
+                if num != 0:
+                    self.grid[row, col] = 0  # temporary removal
+                    # check if it was not a valid placement
+                    if not self.is_valid_move(row, col, num):
+                        self.grid[row, col] = num
+                        return False
+                    self.grid[row, col] = num
         return True
 
     def place_number(self, row, col, place_num):
@@ -64,7 +85,7 @@ class SudokuBoard:
             col (int): the chosen column
             chosen_num (int): possible candidate for the puzzle
 
-        Returns;
+        Returns:
             bool: if the place worked
         """
         if self.grid[row, col] == 0 and self.is_valid_move(row, col, place_num):
@@ -81,7 +102,7 @@ class SudokuBoard:
             col (int): the chosen column
             chosen_num (int): possible candidate for the puzzle
 
-        Returns;
+        Returns:
             bool: if the remove worked
         """
 
