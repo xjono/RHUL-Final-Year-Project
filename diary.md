@@ -2,6 +2,13 @@
 ## Playing Games and Solving Puzzles with AI
 ### Jonathan Martin
 
+
+---
+02/12/2025
+
+Starting week 10 marks the freeze to all development to code. This is to avoid introducing any half working solutions and ensure that the current state of the project is working correctly. In the end I have decided to leave the pipeline and will disable it later this week to integrate it next term. Its use case looks very useful and will need to put more research/time into it to work well. I will spend this week working on my report and deliverables for the final year project. I will also be developing my slides to submit this Friday and make sure to rehearse them well.  
+
+
 ---
 29/11/2025
 
