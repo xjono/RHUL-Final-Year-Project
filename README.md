@@ -21,12 +21,16 @@ My project will have the basic requirements for any sudoku puzzle but will be fo
     ```
 2. To ensure you can run everything with no issues it is strongly recommended to make and use a virtual environment. 
     ```
-    python3 venv myenv # creates the virtual environment 
+    python3 venv myenv # WINDOWS
+    
+    virtualenv myvenv # LINUX (need to do this first: pip install virtualenv)
     ```
     (What this is simply is an environment with all the necessary requirements to run my programs in my repository). To activate it run:
 
     ```
-    source myenv/bin/activate
+    myenv/Scripts/Activate.ps1 # WINDOWS powershell terminal
+
+    source myenv/bin/activate # LINUX
     ```
 
 4. Once activated to install all the libraries needed run
