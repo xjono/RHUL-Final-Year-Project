@@ -4,6 +4,17 @@
 
 
 ---
+09/12/2025
+
+This last weeks (11) plan is to go full throttle on my Interim Submission. A quick recap and checklist for the week is:
+
+- Need to make sure my main branch is up to date 
+- Review my projects readme (for deployement and instructions) 
+- I will be using OBS to make a video to display my project and follow the marking grid. 
+- I submitted my presentation last Thursday and will be presenting tomorrow! 
+- Finish up my Report and Retrospective docs
+
+---
 02/12/2025
 
 Starting week 10 marks the freeze to all development to code. This is to avoid introducing any half working solutions and ensure that the current state of the project is working correctly. In the end I have decided to leave the pipeline and will disable it later this week to integrate it next term. Its use case looks very useful and will need to put more research/time into it to work well. I will spend this week working on my report and deliverables for the final year project. I will also be developing my slides to submit this Friday and make sure to rehearse them well.  
