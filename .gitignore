@@ -9,6 +9,13 @@
 ### Local History for Visual Studio Code ###
 .history/
 
+### GUI run ###
+__pycache__/
+
+### Test run ###
+.pytest_cache/
+.coverage
+
 ### Virtual Environment ###
 myenv/
 

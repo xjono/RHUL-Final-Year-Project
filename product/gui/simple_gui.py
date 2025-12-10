@@ -1,0 +1,309 @@
+"""
+GUI component for my Final year Project.
+"""
+
+
+import random
+from PySide6.QtWidgets import (
+    QApplication, QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton, QHBoxLayout, QMessageBox
+)
+from PySide6.QtGui import QFont, QIntValidator
+from PySide6.QtCore import Qt, QSize
+
+from core.sudoku_board import SudokuBoard as BackendSudokuBoard
+from solvers.backtracking import BackTrackingSolver
+
+font = QFont("Inter", 18, QFont.Weight.Bold)
+button_font = QFont("Inter", 14, QFont.Weight.Bold)
+
+
+class SudokuCell(QLineEdit):
+    """
+    Creates the cells used in the Sudoku puzzle.
+
+    Args:
+        QLineEdit: Inherits the properties of the Pyside6.QTWidgets.QLineEdit
+    """
+
+    def __init__(self, row, col):
+        """
+        Initialise the SudokuCell object.
+
+        Args:
+            row (int): the row the cell is placed
+            col (int): the column the cell is placed
+        """
+
+        super().__init__()
+        self.row = row
+        self.col = col
+        self.setFixedSize(QSize(40, 40))
+        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.setMaxLength(1)
+        self.setFont(font)
+        self.setValidator(QIntValidator(1, 9))
+
+        self.setStyleSheet(self.get_cell_style())
+
+    def get_cell_style(self):
+        """
+        Helper function to set the style for each cell.
+        """
+
+        border_top = "2px solid #D0D0D0"
+        border_right = "2px solid #D0D0D0"
+        border_bottom = "2px solid #D0D0D0"
+        border_left = "2px solid #D0D0D0"
+
+        if self.col in (2, 5):  # thickens the border of the cells to mark the puzzle clearly
+            border_right = "3px solid #333333"
+
+        if self.row in (2, 5):  # thickens the border of the cells to mark the puzzle clearly
+            border_bottom = "3px solid #333333"
+
+        block_row = self.row // 3
+        block_col = self.col // 3
+
+        if (block_row + block_col) % 2 == 0:  # puts a slight shade on the 3x3 blocks in the puzzle
+            background_color = "#FFFFD2"
+        else:
+            background_color = "#FFFFFF"
+
+        return f"""
+            QLineEdit {{
+                padding: 0px;
+                background-color: {background_color};
+                color: #333333;
+                text-align: center;
+                border-top: {border_top};
+                border-right: {border_right};
+                border-bottom: {border_bottom};
+                border-left: {border_left};
+                margin: -1px;
+            }}
+            QLineEdit:hover {{
+                background-color: #C2E0FF;
+            }}
+        """
+
+
+class SudokuBoardWidget(QWidget):
+    """
+    Creates the Sudoku Board puzzle with the SudokuCell class.
+
+    Args:
+        QWidget: Inherits the properties of the Pyside6.QTWidgets.QWidget
+    """
+
+    def __init__(self):
+        """
+        Initialise the SudokuBoardWidget object.
+        """
+
+        super().__init__()
+        self.cells = {}
+        self.init_board_layout()
+
+    def init_board_layout(self):
+        """
+        Initialise the SudokuBoardWidget layout using the SudokuCell.
+        """
+
+        grid_layout = QGridLayout(self)
+        grid_layout.setSpacing(0)
+        grid_layout.setContentsMargins(0, 0, 0, 0,)
+
+        for row in range(9):
+            for col in range(9):
+                cell = SudokuCell(row, col)
+                grid_layout.addWidget(cell, row, col)
+                # store the references to the cells (later needed to add solutions/let solvers work)
+                self.cells[(row, col)] = cell
+
+        self.setLayout(grid_layout)
+
+    def clear_board(self):
+        """
+        Helper function mapped to the Clear Button to clear the gui's board.
+        """
+
+        for cell in self.cells.values():
+            cell.clear()
+
+    def generate_random_numbers(self):  # temporary
+        """
+        Helper function mapped to Generate Button to fill the gui's board.
+        """
+
+        self.clear_board()
+        for cell in self.cells.values():
+            if random.random() < 0.25:  # each cell has a 25% chance of being set a number
+                cell.setText(f"{random.randint(1, 9)}")
+
+    def display_puzzle(self, board_data):
+        """
+        Function to display the sudoku puzzle on the gui.
+
+        Args:
+            board_data (numpy.ndarray): a sudoku puzzle preset
+        """
+
+        for row in range(9):
+            for col in range(9):
+                value = board_data[row][col]
+                if value != 0:  # with this condition it will only display the already existing numbers
+                    self.cells[(row, col)].setText(str(value))
+                else:
+                    self.cells[(row, col)].clear()
+
+    def get_puzzle_data(self):
+        """
+        This function is responsible to get all the values from the current board shown in the GUI to use in the backend.
+        """
+        board_data = []  # creates an all zero empty grid
+        for i in range(9):
+            row = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+            board_data.append(row)
+
+        for (row, col), cell in self.cells.items():
+            if cell.text().isdigit():
+                board_data[row][col] = int(cell.text())
+
+        return board_data
+
+    def generate_static_template(self):
+        """
+        Helper function to generate a static sudoku puzzle to test with (need to look into how to store/generate puzzles)
+        """
+        self.clear_board()
+
+        sudoku_puzzle = [
+            [6, 5, 9, 0, 1, 0, 2, 8, 0],
+            [1, 0, 0, 0, 5, 0, 0, 3, 0],
+            [2, 0, 0, 8, 0, 0, 0, 1, 0],
+            [0, 0, 0, 1, 3, 5, 0, 7, 0],
+            [8, 0, 0, 9, 0, 0, 0, 0, 2],
+            [0, 0, 3, 0, 7, 8, 6, 4, 0],
+            [3, 0, 2, 0, 0, 9, 0, 0, 4],
+            [0, 0, 0, 0, 0, 1, 8, 0, 0],
+            [0, 0, 8, 7, 6, 0, 0, 0, 0]
+        ]
+        self.display_puzzle(sudoku_puzzle)
+
+
+class SudokuWindow(QMainWindow):
+    """
+    Creates the SudokuWindow to show the SudokuBoard on the gui.
+
+    Args:
+        QMainWindow: Inherits the properties of the Pyside6.QTWidgets.QMainWindow
+    """
+
+    def __init__(self):
+        """
+        Initialise the SudokuWindow object.
+        """
+
+        super().__init__()
+        self.setWindowTitle("Sudoku GUI")
+        self.setMinimumSize(QSize(500, 500))
+
+        self.board = SudokuBoardWidget()
+
+        container = QWidget()
+        main_layout = QGridLayout(container)
+        main_layout.setSpacing(20)
+        main_layout.addWidget(
+            self.board, 0, 0, alignment=Qt.AlignmentFlag.AlignCenter)
+
+        button_container = QWidget()
+        button_layout = QHBoxLayout(button_container)
+        button_layout.setContentsMargins(0, 0, 0, 0)
+        button_layout.setSpacing(15)
+
+        self.solve_button = QPushButton("Solve")
+        self.solve_button.setFont(button_font)
+        self.solve_button.setFixedSize(150, 45)
+        self.solve_button.setStyleSheet("""
+            QPushButton {
+                background-color: #4CAF50; 
+                color: white; 
+                border-radius: 8px; 
+                border: none;
+                padding: 10px 20px;
+            }
+            QPushButton:hover {
+                background-color: #45A049;
+            }
+            QPushButton:pressed {
+                background-color: #3E8E41;
+            }
+        """)
+
+        self.clear_button = QPushButton("Clear")
+        self.clear_button.setFont(button_font)
+        self.clear_button.setFixedSize(150, 45)
+        self.clear_button.setStyleSheet("""
+            QPushButton {
+                background-color: #FF2E2E; 
+                color: white; 
+                border-radius: 8px; 
+                border: none;
+                padding: 10px 20px;
+            }
+            QPushButton:hover {
+                background-color: #FF0000;
+            }
+            QPushButton:pressed {
+                background-color: #A30000;
+            }
+        """)
+
+        self.generate_button = QPushButton("Generate")
+        self.generate_button.setFont(button_font)
+        self.generate_button.setFixedSize(150, 45)
+        self.generate_button.setStyleSheet("""
+            QPushButton {
+                background-color: #4169E1; 
+                color: white; 
+                border-radius: 8px; 
+                border: none;
+                padding: 10px 20px;
+            }
+            QPushButton:hover {
+                background-color: #214CCE;
+            }
+            QPushButton:pressed {
+                background-color: #1E46BD;
+            }
+        """)
+
+        button_layout.addWidget(self.solve_button)
+        button_layout.addWidget(self.clear_button)
+        button_layout.addWidget(self.generate_button)
+
+        main_layout.addWidget(button_container, 1, 0,
+                              alignment=Qt.AlignmentFlag.AlignCenter)
+
+        self.clear_button.clicked.connect(self.board.clear_board)
+        self.generate_button.clicked.connect(
+            self.board.generate_static_template)
+        self.solve_button.clicked.connect(self.run_solver)
+
+        self.setCentralWidget(container)
+
+    def run_solver(self):
+        gui_data = self.board.get_puzzle_data()
+        backend_board = BackendSudokuBoard(gui_data)
+
+        if not backend_board.is_valid_board():
+            QMessageBox.warning(
+                self, "ERROR", "This puzzle cannot be solved! There is an already existing duplicate")
+            return
+
+        solver = BackTrackingSolver()
+        if solver.solve(backend_board):
+            solved_grid = backend_board.get_grid().tolist()
+            self.board.display_puzzle(solved_grid)
+        else:
+            QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
