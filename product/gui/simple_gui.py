@@ -11,6 +11,7 @@ from PySide6.QtGui import QFont, QIntValidator
 from PySide6.QtCore import Qt, QSize
 
 from core.sudoku_board import SudokuBoard as BackendSudokuBoard
+from core.validator import SudokuValidator
 from solvers.backtracking import BackTrackingSolver
 
 font = QFont("Inter", 18, QFont.Weight.Bold)
@@ -296,7 +297,7 @@ class SudokuWindow(QMainWindow):
         gui_data = self.board.get_puzzle_data()
         backend_board = BackendSudokuBoard(gui_data)
 
-        if not backend_board.is_valid_board():
+        if not SudokuValidator.is_valid(SudokuValidator, backend_board.get_grid()):
             QMessageBox.warning(
                 self, "ERROR", "This puzzle cannot be solved! There is an already existing duplicate")
             return

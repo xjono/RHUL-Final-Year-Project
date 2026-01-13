@@ -55,27 +55,6 @@ class SudokuBoard:
         # if none of the above returned false then that means it is a valid move
         return True
 
-    def is_valid_board(self):
-        """
-        Helper function to validate the whole board. 
-        It will go through every existing value, temporarily remove it and see if it was a valid placement.
-
-        Returns:
-            bool: if the board is valid
-        """
-        for row in range(9):
-            for col in range(9):
-                num = self.grid[row, col]
-
-                if num != 0:
-                    self.grid[row, col] = 0  # temporary removal
-                    # check if it was not a valid placement
-                    if not self.is_valid_move(row, col, num):
-                        self.grid[row, col] = num
-                        return False
-                    self.grid[row, col] = num
-        return True
-
     def place_number(self, row, col, place_num):
         """
         Function to place the chosen_num at the (row, col) cell. It will only place the number if the cell is empty and it is a valid move.
