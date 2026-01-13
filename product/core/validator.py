@@ -6,6 +6,10 @@ import numpy as np
 
 
 class SudokuValidator:
+    """
+    This is the sudoku validator class that works by checking to see if the current puzzle state has conflicting constraints.
+    """
+
     def is_valid(self, board: np.ndarray) -> bool:
         """
         Function to see if the sudoku board is in a valid state, where no rules are broken
