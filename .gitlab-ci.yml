@@ -11,4 +11,4 @@ run_tests:
     - pip install -r requirements.txt
   script:
     - cd product/
-    - python -m pytest
+    - python -m pytest --cov=. --cov-report=term-missing --cov-fail-under=80
