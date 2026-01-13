@@ -1,0 +1,12 @@
+image: python:3.12.10
+
+stages:
+  - test
+
+run_tests:
+  stage: test
+  before_script: 
+    - pip install -r requirements.txt
+  script:
+    - cd product/
+    - python -m pytest
