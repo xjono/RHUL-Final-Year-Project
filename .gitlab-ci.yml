@@ -7,8 +7,8 @@ run_tests:
   stage: test
   before_script: 
     - python -m venv myvenv
+    - source myvenv/bin/activate
     - pip install -r requirements.txt
   script:
-    - source myvenv/bin/activate
     - cd product/
     - python -m pytest
