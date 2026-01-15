@@ -2,9 +2,11 @@
 Testing the backtracking algorithm.
 """
 
+import numpy as np
 import pytest
 from core.sudoku_board import SudokuBoard
 from solvers.backtracking import BackTrackingSolver
+from core.validator import SudokuValidator
 
 
 def test_backtracking_very_easy_solve():
@@ -25,9 +27,38 @@ def test_backtracking_very_easy_solve():
 
     board = SudokuBoard(sudoku_puzzle)
     solver = BackTrackingSolver()
+    validator = SudokuValidator()
 
     result = solver.solve(board)
 
     assert result == True
     assert board.get_value(0, 0) == 1
     assert board.get_value(0, 1) == 2
+
+    assert np.count_nonzero(board.grid) == 81
+
+    assert validator.is_valid(board.get_grid())
+    assert np.sum(board.grid) == 405
+
+
+def test_impossible_solve():
+    """
+    Test to see if the solver can recognise a puzzle is unsolvable.
+    """
+
+    board = SudokuBoard()
+    solver = BackTrackingSolver()
+    validator = SudokuValidator()
+
+    board.grid[0, 0] = 1
+    board.grid[0, 1] = 2
+    board.grid[0, 2] = 3
+    board.grid[0, 3] = 4
+    board.grid[0, 4] = 5
+    board.grid[0, 5] = 6
+    board.grid[0, 6] = 7
+    board.grid[0, 7] = 8
+    board.grid[1, 8] = 9
+
+    result = solver.solve(board)
+    assert result == False
