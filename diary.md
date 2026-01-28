@@ -4,6 +4,16 @@
 
 
 ---
+28/01/2026
+
+At the end of last week I sent an email and confirmed with my supervisor to meet at 10:00 AM today. The meeting was really useful as we discussed the interim feedback in depth and the future steps for my FYP. 
+
+It's main focus highlighted the areas to improve and to maintain a consistent workflow to ensure I can succsesfully finish implementing all the key features of my project. I was given advice on how to visualize some CSP solvers using a website called editor.net and will definetly take time to explore this and document in my report. 
+
+My term 2 project plan marks this week as my last refactoring week so I will make sure that everything is in a good state to move onto introducing my new solvers.  
+
+
+---
 24/01/2026
 
 I have been working on my report, mainly touching on comments from my feedback and slowly addressing each one. I will be researching more as my theory is very light and I should expand on it to further explain my FYP. I also need to work on my bibliography as I will need to add a literature review covering why I am including each entry and make sure I cited each appropriately in my report.
