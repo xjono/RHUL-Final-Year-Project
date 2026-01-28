@@ -4,6 +4,7 @@ This final year project is about Sudoku and understanding how simple AI techniqu
 ## Table of Contents
 - [Introduction]
 - [Installation/Setup]
+- [Project Layout]
 - [Usage] 
 - [License]
 - ...
@@ -37,6 +38,44 @@ My project will have the basic requirements for any sudoku puzzle but will be fo
     ```
     pip install -r requirements.txt
     ```
+
+## Project Layout
+
+The project follows a modular architecture to seperate the core logic from the graphical interface and the solving algorithms. 
+
+- `documents/` : All my reports and additional documents for my project.
+
+- `product/` : The main directory for all my code. 
+
+    - `core/` : Contains the fundamental logic and data structures for my puzzles.
+
+        - `eight_queens.py` : Implementation of the 8-Queens Early Deliverable.
+
+        - `sudoku_board.py` : Logic and backbone for Sudoku Puzzle.
+
+        - `validator.py` : Function to verify if a given sudoku solution meets all constraints.
+
+    - `gui/` : Contains the graphical user interface logic.
+
+        - `simple_gui.py` : The main interface code for my Sudoku puzzle (using PySide6). 
+
+    - `solvers/` : Houses the algorithmic AI solvers.
+
+        - `backtracking.py` : Implementation of the recursive backtracking algorithm. 
+
+        - `ac3.py` : Implementation of the Arc Consistency algorithm.
+
+        - `acyclic_cg.py` : Implementation of the Acyclic Constraint Graph algorithm with cut set conditioning.
+
+    - `tests/` : Unit tests to ensure reliability and code corectness (using pytest).
+
+    - `run_gui.py` : The entry point script to launch the application.
+
+- `.gitlab-ci.yml` : My configuration for Continuous Integration pipeline.
+
+- `diary.md` : Project log documenting weekly progress and supervisor meetings.
+
+- `requirements.txt` : List of Python dependencies required to run the project.
 
 ## Usage
 To run my proof of concept programs make sure you are in the right directory (product) this is where all my code is.
