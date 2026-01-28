@@ -49,6 +49,8 @@ The project follows a modular architecture to seperate the core logic from the g
 
     - `core/` : Contains the fundamental logic and data structures for my puzzles.
 
+        - `csp_foundation.py` : Base principle for any Constraint Satisfaction Problem.
+
         - `eight_queens.py` : Implementation of the 8-Queens Early Deliverable.
 
         - `sudoku_board.py` : Logic and backbone for Sudoku Puzzle.
@@ -70,6 +72,10 @@ The project follows a modular architecture to seperate the core logic from the g
     - `tests/` : Unit tests to ensure reliability and code corectness (using pytest).
 
     - `run_gui.py` : The entry point script to launch the application.
+
+-  `.gitignore` : The list of files excluded from my commits.
+
+-  `.pylintrc` : Enforcing coding standards. 
 
 - `.gitlab-ci.yml` : My configuration for Continuous Integration pipeline.
 
