@@ -4,6 +4,18 @@
 
 
 ---
+24/01/2026
+
+I have been working on my report, mainly touching on comments from my feedback and slowly addressing each one. I will be researching more as my theory is very light and I should expand on it to further explain my FYP. I also need to work on my bibliography as I will need to add a literature review covering why I am including each entry and make sure I cited each appropriately in my report.
+
+
+---
+22/01/2026
+
+This is the first diary log for Term 2. I successfully completed the checklist from my previous log for the interim submission, though I recognize there is still room for improvement in my README. Having recieved feedback on my interim submission yesterday, I will be working on it straight away. I will send an email to my supervisor to schedule a meeting to discuss this and to address my term 2 timeline. I feel confident moving forward and will make sure to fully address all the feedback to improve the quality of my final year project. I will also be following this weeks term 2 timeline agenda which is to address any term 1 tech debt and start further brainstorming my solver ideas.
+
+
+---
 09/12/2025
 
 This last weeks (11) plan is to go full throttle on my Interim Submission. A quick recap and checklist for the week is:
