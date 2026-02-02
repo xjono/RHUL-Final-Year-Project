@@ -4,6 +4,14 @@
 
 
 ---
+02/02/2026
+
+This week marks the start of Sprint 2. The key goal for this sprint is to introduce a ac3 (Arc Consistency Algorithm #3) solver. It is a well known strategy to solve CSPs operating on the constraints, variables and the variables domains. The status of the CSP during the algorithm can be viewed as a directied graph, where the nodes are the variables of the problem, with edges or arcs between variables to represent a constraint between them. The algorithm's goal is to ensure that every arc is "consistent". 
+
+I will be starting this sprint with a spike session to further familiarise myself with this concept and how to introduce it correctly in my project. It will involve looking at how to further structure my sudoku puzzle into a CSP for the algorithm to work smoothly. This is going to be the foundation for other solvers I will be introducing and is of great importance to my project. 
+
+
+---
 28/01/2026
 
 At the end of last week I sent an email and confirmed with my supervisor to meet at 10:00 AM today. The meeting was really useful as we discussed the interim feedback in depth and the future steps for my FYP. 
