@@ -294,6 +294,10 @@ class SudokuWindow(QMainWindow):
         self.setCentralWidget(container)
 
     def run_solver(self):
+        """
+        This function is responsible to run the chosen solver using the data from the gui.
+        note: will need to change this to use a "solver selection menu" so that it does not default to one solver all the time.
+        """
         gui_data = self.board.get_puzzle_data()
         backend_board = BackendSudokuBoard(gui_data)
 
