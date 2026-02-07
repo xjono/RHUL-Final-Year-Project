@@ -10,7 +10,7 @@ class CSP:
     This is the base CSP class that problems can adhere to, making sure they follow a defined structure.
     """
 
-    def __innit__(self, variables, domains, neighbours, constraints):
+    def __init__(self, variables, domains, neighbours, constraints):
         """
         Initialises the CSP, consisiting of these key determining factors.
 
@@ -24,6 +24,8 @@ class CSP:
         self.domains = domains
         self.neighbours = neighbours
         self.constraints = constraints
+
+        self.values = {v: 0 for v in variables}
 
     def is_consistent(self, X0, x, X1, y):
         """
