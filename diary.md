@@ -3,12 +3,19 @@
 ### Jonathan Martin
 
 ---
+07/02/2026
+
+Successfully implemented the AC-3 (Arc Consistency Algorithm #3) solver and it is now integrated with the GUI! This solver allows the system to logically prune the Sudoku search spaces using the values and rules defined. The Standardized CSP Foundation architecture supports for any future CSP solvers with (hopefully) zero changes to the core structure. I implemented the neighbours mapping using a dictionary of Python sets. This was a deliberate choice to ensure $O(1)$ lookup times when checking constraints and to prevent duplicate arcs from bloating the AC-3 queue. I got stuck many times and had a critical bug where the neighbour generation loop was returning prematurely, which initially resulted in an incomplete constraint network and caused issues when debugging but felt really good to spot.
+
+
+---
 04/02/2026
 
 Today I made good progress, specifically finishing my CSP_foundation class. This architecture allows any CSP to be introduced to my codebase and ensures compatability with any implemented CSP solver. I am awaiting a response to an email I sent my supervisor Monday regarding project changes/ideas. His feedback could determine if I will need to make some changes for my final submission. I have also been working on implementing the AC3 algorithm, which is the primary goal of this sprint. I have been consulting multiple resources to grasp the concept fully, including some detailed Stanford online lectures (which I need to cite). Having worked more on this has revealed more considerations I need to make, some examples being:
 
 - How will the user select which solver to use ?
 - How will I document the "stats" (performance metrics) of each solver ?
+
 
 ---
 02/02/2026
