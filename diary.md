@@ -2,6 +2,13 @@
 ## Playing Games and Solving Puzzles with AI
 ### Jonathan Martin
 
+
+
+---
+10/02/2026
+
+This week I will make sure my AC-3 solver is well tested and documented in my codebase. I will follow up on my supervisor with the email sent previously and in the meantime look at ideas for my GUI and how to present the different solvers available for the user. An initial thought is using a drop down box to display the possible solvers. I have progressed quite a good amount in terms of my code and now should also address my report to make sure I am on track for the final delivery of my FYP.
+
 ---
 07/02/2026
 
