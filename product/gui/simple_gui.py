@@ -4,6 +4,7 @@ GUI component for my Final year Project.
 
 
 import random
+import numpy as np
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton, QHBoxLayout, QMessageBox
 )
@@ -13,6 +14,8 @@ from PySide6.QtCore import Qt, QSize
 from core.sudoku_board import SudokuBoard as BackendSudokuBoard
 from core.validator import SudokuValidator
 from solvers.backtracking import BackTrackingSolver
+from core.sudoku_csp_adapter import board_to_CSP, update_board_from_csp
+from solvers.ac3 import ac3
 
 font = QFont("Inter", 18, QFont.Weight.Bold)
 button_font = QFont("Inter", 14, QFont.Weight.Bold)
@@ -294,6 +297,10 @@ class SudokuWindow(QMainWindow):
         self.setCentralWidget(container)
 
     def run_solver(self):
+        """
+        This function is responsible to run the chosen solver using the data from the gui.
+        note: will need to change this to use a "solver selection menu" so that it does not default to one solver all the time.
+        """
         gui_data = self.board.get_puzzle_data()
         backend_board = BackendSudokuBoard(gui_data)
 
@@ -302,9 +309,20 @@ class SudokuWindow(QMainWindow):
                 self, "ERROR", "This puzzle cannot be solved! There is an already existing duplicate")
             return
 
-        solver = BackTrackingSolver()
-        if solver.solve(backend_board):
-            solved_grid = backend_board.get_grid().tolist()
-            self.board.display_puzzle(solved_grid)
-        else:
-            QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
+        csp_instance = board_to_CSP(backend_board)
+        current_count = np.count_nonzero(backend_board.grid)
+
+        if ac3(csp_instance):
+            update_board_from_csp(backend_board, csp_instance)
+            self.board.display_puzzle(backend_board.get_grid().tolist())
+            solved_count = np.count_nonzero(backend_board.grid)
+            if solved_count < 81:
+                QMessageBox.information(
+                    self, "Partial Solve", f"AC-3 managed to fill {solved_count-current_count} cell(s) but did not complete the puzzle. Another solver is required to finish it.")
+
+        # solver = BackTrackingSolver()
+        # if solver.solve(backend_board):
+        #    solved_grid = backend_board.get_grid().tolist()
+        #    self.board.display_puzzle(solved_grid)
+        # else:
+        #    QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
