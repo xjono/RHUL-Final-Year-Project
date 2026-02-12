@@ -5,8 +5,9 @@ GUI component for my Final year Project.
 
 import random
 import numpy as np
+import time
 from PySide6.QtWidgets import (
-    QApplication, QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton, QHBoxLayout, QMessageBox, QComboBox
+    QApplication, QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton, QHBoxLayout, QMessageBox, QComboBox, QVBoxLayout
 )
 from PySide6.QtGui import QFont, QIntValidator
 from PySide6.QtCore import Qt, QSize
@@ -215,15 +216,18 @@ class SudokuWindow(QMainWindow):
         self.board = SudokuBoardWidget()
 
         container = QWidget()
-        main_layout = QGridLayout(container)
-        main_layout.setSpacing(20)
-        main_layout.addWidget(
-            self.board, 0, 0, alignment=Qt.AlignmentFlag.AlignCenter)
+
+        self.main_layout = QHBoxLayout(container)
 
         button_container = QWidget()
         button_layout = QHBoxLayout(button_container)
         button_layout.setContentsMargins(0, 0, 0, 0)
         button_layout.setSpacing(15)
+
+        data_container = QWidget()
+        data_button_layout = QHBoxLayout(data_container)
+        data_button_layout.setContentsMargins(0, 0, 0, 0)
+        data_button_layout.setSpacing(15)
 
         self.solver_options = QComboBox()
         self.solver_options.addItems(["Backtracking", "AC3"])
@@ -291,12 +295,38 @@ class SudokuWindow(QMainWindow):
         button_layout.addWidget(self.clear_button)
         button_layout.addWidget(self.generate_button)
 
-        main_layout.addWidget(button_container, 1, 0,
-                              alignment=Qt.AlignmentFlag.AlignCenter)
+        self.left_panel = QWidget()
+        self.left_layout = QVBoxLayout(self.left_panel)
+        self.left_layout.addWidget(
+            self.board, alignment=Qt.AlignmentFlag.AlignCenter)
+        self.left_layout.addWidget(button_container)
+
+        self.right_sidebar = QWidget()
+        self.right_sidebar.setFixedWidth(200)
+        self.right_sidebar.setStyleSheet(
+            "background-color: #565C61; border-left: 1px solid #3C4043; border-radius: 10px;")
+        self.right_sidebar_layout = QVBoxLayout(self.right_sidebar)
+
+        self.metrics_label = QLabel("Metrics + Data")
+        self.metrics_label.setFont(button_font)
+        self.right_sidebar_layout.addWidget(self.metrics_label)
+
+        self.time_label = QLabel("Time: 0.0000s")
+        self.cells_solved_num = QLabel("Cells solved: 0")
+
+        self.right_sidebar_layout.addWidget(self.time_label)
+        self.right_sidebar_layout.addWidget(self.cells_solved_num)
+
+        self.main_layout.addWidget(self.left_panel)
+        self.main_layout.addWidget(self.right_sidebar)
 
         self.clear_button.clicked.connect(self.board.clear_board)
+        self.clear_button.clicked.connect(self.reset_metrics)
+
         self.generate_button.clicked.connect(
             self.board.generate_static_template)
+        self.generate_button.clicked.connect(self.reset_metrics)
+
         self.solve_button.clicked.connect(self.run_solver)
 
         self.setCentralWidget(container)
@@ -321,22 +351,47 @@ class SudokuWindow(QMainWindow):
         elif selected_solver == "AC3":
             self._solve_ac3(backend_board)
 
+    def reset_metrics(self):
+        """Clears the right_sidebar display."""
+        self.time_label.setText("Time: 0.0000s")
+        self.cells_solved_num.setText("Cells solved: 0")
+
     def _solve_backtracking(self, board):
+        current_count = np.count_nonzero(board.grid)
         solver = BackTrackingSolver()
+        start_time = time.perf_counter()
         if solver.solve(board):
             solved_grid = board.get_grid().tolist()
             self.board.display_puzzle(solved_grid)
+
+            end_time = time.perf_counter()
+            solved_count = np.count_nonzero(board.grid)
+            elapsed_time = end_time - start_time
+
+            self.time_label.setText(f"Time: {elapsed_time:.4f}s")
+            self.cells_solved_num.setText(
+                f"Cells solved: {solved_count - current_count}")
+
         else:
             QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
 
     def _solve_ac3(self, board):
+        start_time = time.perf_counter()
         csp_instance = board_to_CSP(board)
         current_count = np.count_nonzero(board.grid)
 
-        if ac3(csp_instance):
+        success = ac3(csp_instance)
+
+        end_time = time.perf_counter()
+        elapsed_time = end_time - start_time
+
+        if success:
             update_board_from_csp(board, csp_instance)
             self.board.display_puzzle(board.get_grid().tolist())
-            solved_count = np.count_nonzero(board.grid)
-            if solved_count < 81:
+            tot_count = np.count_nonzero(board.grid)
+            self.time_label.setText(f"Time: {elapsed_time:.4f}s")
+            self.cells_solved_num.setText(
+                f"Cells solved: {tot_count - current_count}")
+            if tot_count < 81:
                 QMessageBox.information(
-                    self, "Partial Solve", f"AC-3 managed to fill {solved_count-current_count} cell(s) and did not complete the puzzle. Another solver is required to finish it.")
+                    self, "Partial Solve", f"AC-3 managed to fill {tot_count-current_count} cell(s) and did not complete the puzzle. Another solver is required to finish it.")
