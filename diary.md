@@ -3,11 +3,19 @@
 ### Jonathan Martin
 
 
+---
+12/02/2026
+
+I have been experimenting a bit with my GUI and have chosen to use a ComboBox to display the solvers I have available to the user. Alongside this I have divided my GUI into two panels, the left for the sudoku puzzle and buttons and the right to house the data/metrics gathered from the solvers to keep a clean layout. So far it is quite basic but a good proof of concept to begin with and discuss with my supervisor.  
+
+I sent another email to my supervisor and we have scheduled a meeting next Wednesday at 9:30-10:00 am. I have made notes and will cover future features I am thinking of implementing in my FYP, how they would allign with my timeline and their feasability. My report hasn't changed much and I will need to get on top of it, not to fall behind.
+
 
 ---
 10/02/2026
 
 This week I will make sure my AC-3 solver is well tested and documented in my codebase. I will follow up on my supervisor with the email sent previously and in the meantime look at ideas for my GUI and how to present the different solvers available for the user. An initial thought is using a drop down box to display the possible solvers. I have progressed quite a good amount in terms of my code and now should also address my report to make sure I am on track for the final delivery of my FYP.
+
 
 ---
 07/02/2026
