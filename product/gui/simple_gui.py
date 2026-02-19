@@ -17,6 +17,7 @@ from core.validator import SudokuValidator
 from solvers.backtracking import BackTrackingSolver
 from core.sudoku_csp_adapter import board_to_CSP, update_board_from_csp
 from solvers.ac3 import ac3
+from solvers.backtracking_csp import backtracking
 
 font = QFont("Inter", 18, QFont.Weight.Bold)
 button_font = QFont("Inter", 14, QFont.Weight.Bold)
@@ -350,7 +351,7 @@ class SudokuWindow(QMainWindow):
         selected_solver = self.solver_options.currentText()
 
         if selected_solver == "Backtracking":
-            self._solve_backtracking(backend_board)
+            self._solve_backtracking_csp(backend_board)
         elif selected_solver == "AC3":
             self._solve_ac3(backend_board)
 
@@ -362,7 +363,7 @@ class SudokuWindow(QMainWindow):
         self.time_label.setText("Time: 0.0000s")
         self.cells_solved_num.setText("Cells solved: 0")
 
-    def _solve_backtracking(self, board):
+    def _solve_backtracking_csp(self, board):
         """
         Solver function for the GUI using backtracking
 
@@ -370,20 +371,22 @@ class SudokuWindow(QMainWindow):
             board: sudoku board data
         """
 
-        current_count = np.count_nonzero(board.grid)
-        solver = BackTrackingSolver()
         start_time = time.perf_counter()
-        if solver.solve(board):
-            solved_grid = board.get_grid().tolist()
-            self.board.display_puzzle(solved_grid)
+        csp_instance = board_to_CSP(board)
+        current_count = np.count_nonzero(board.grid)
 
+        if backtracking(csp_instance):
             end_time = time.perf_counter()
-            solved_count = np.count_nonzero(board.grid)
             elapsed_time = end_time - start_time
+
+            update_board_from_csp(board, csp_instance)
+
+            self.board.display_puzzle(board.get_grid().tolist())
+            tot_count = np.count_nonzero(board.grid)
 
             self.time_label.setText(f"Time: {elapsed_time:.4f}s")
             self.cells_solved_num.setText(
-                f"Cells solved: {solved_count - current_count}")
+                f"Cells solved: {tot_count - current_count}")
 
         else:
             QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
