@@ -4,6 +4,18 @@
 
 
 ---
+19/02/2026
+
+In the previous log I fogot to mention some other topics dicussed in the supervisor meeting:
+
+- A goal is to use "commercial code" to compare to my solvers to see how they compare in terms of efficieny. The code is written in a z3 format and my supervisor suggested it would be an interesting area to cover. 
+
+- The extension mentioned in the last log was to look into scanning a sudoku board using machine learning, taking a picture of a paper sudoku puzzle and bring it in my application. Taking Deep Learning aligns with this well as we are learning about the EMNIST dataset (set of handwritten characters) and would help me a lot with recognising numbers in a hand drawn sudoku puzzle.
+
+- When testing my solvers I will need to research further what is the best strategy (if to compare how solvers solve X amount of puzzles, or larger sudoku puzzles eg 15x15 etc..) 
+
+
+---
 17/02/2026
 
 This week marks the beginning of sprint 5, with the primary goal of investigating a new solver for my FYP. I am going to extend Mondays spike session to look further into planning my requirements as my supervisor meeting today helped lots with clearing things up. I am slowly grasping the concept of Acyclic CG and how it looks at solving CSPs. 
