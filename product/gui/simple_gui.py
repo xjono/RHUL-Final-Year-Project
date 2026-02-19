@@ -165,6 +165,7 @@ class SudokuBoardWidget(QWidget):
         """
         This function is responsible to get all the values from the current board shown in the GUI to use in the backend.
         """
+
         board_data = []  # creates an all zero empty grid
         for i in range(9):
             row = [0, 0, 0, 0, 0, 0, 0, 0, 0]
@@ -180,6 +181,7 @@ class SudokuBoardWidget(QWidget):
         """
         Helper function to generate a static sudoku puzzle to test with (need to look into how to store/generate puzzles)
         """
+
         self.clear_board()
 
         sudoku_puzzle = [
@@ -336,6 +338,7 @@ class SudokuWindow(QMainWindow):
         This function is responsible to run the chosen solver using the data from the gui.
         note: will need to change this to use a "solver selection menu" so that it does not default to one solver all the time.
         """
+
         gui_data = self.board.get_puzzle_data()
         backend_board = BackendSudokuBoard(gui_data)
 
@@ -352,11 +355,21 @@ class SudokuWindow(QMainWindow):
             self._solve_ac3(backend_board)
 
     def reset_metrics(self):
-        """Clears the right_sidebar display."""
+        """
+        Clears the right_sidebar display.
+        """
+
         self.time_label.setText("Time: 0.0000s")
         self.cells_solved_num.setText("Cells solved: 0")
 
     def _solve_backtracking(self, board):
+        """
+        Solver function for the GUI using backtracking
+
+        Args:
+            board: sudoku board data
+        """
+
         current_count = np.count_nonzero(board.grid)
         solver = BackTrackingSolver()
         start_time = time.perf_counter()
@@ -376,6 +389,13 @@ class SudokuWindow(QMainWindow):
             QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
 
     def _solve_ac3(self, board):
+        """
+        Solver function for the GUI using AC3
+
+        Args:
+            board: sudoku board data
+        """
+
         start_time = time.perf_counter()
         csp_instance = board_to_CSP(board)
         current_count = np.count_nonzero(board.grid)
