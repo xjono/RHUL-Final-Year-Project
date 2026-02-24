@@ -3,6 +3,17 @@
 ### Jonathan Martin
 
 
+
+---
+24/02/2026
+
+To recap last week I worked on refactoring my first solver. The original backtracking implementation was functional and worked as a proof of concept but lacked the abstraction necessary to be used in comparison with my other CSP solving techniques. However, I noticed how the backtracking performance suddenly dropped in performance because of Sudokus large domain of values and so have opted to use a heuristic like Minimum Remaining Value. 
+
+A simple sidebar has been added to the GUI to track metrics and data I will be looking at for my project; so far the time taken and cells completed when a solver is run. I also experimented looking at using Map Colouring as additional tests confirming the solvers capability.
+
+I am going to make sure to write this in my report this week and try carry on working on this sprints target and some features covered in my supervisor meeting last week.
+
+
 ---
 19/02/2026
 
