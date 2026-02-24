@@ -4,6 +4,28 @@
 
 
 ---
+19/02/2026
+
+In the previous log I fogot to mention some other topics dicussed in the supervisor meeting:
+
+- A goal is to use "commercial code" to compare to my solvers to see how they compare in terms of efficieny. The code is written in a z3 format and my supervisor suggested it would be an interesting area to cover. 
+
+- The extension mentioned in the last log was to look into scanning a sudoku board using machine learning, taking a picture of a paper sudoku puzzle and bring it in my application. Taking Deep Learning aligns with this well as we are learning about the EMNIST dataset (set of handwritten characters) and would help me a lot with recognising numbers in a hand drawn sudoku puzzle.
+
+- When testing my solvers I will need to research further what is the best strategy (if to compare how solvers solve X amount of puzzles, or larger sudoku puzzles eg 15x15 etc..) 
+
+
+---
+17/02/2026
+
+This week marks the beginning of sprint 5, with the primary goal of investigating a new solver for my FYP. I am going to extend Mondays spike session to look further into planning my requirements as my supervisor meeting today helped lots with clearing things up. I am slowly grasping the concept of Acyclic CG and how it looks at solving CSPs. 
+
+I am thinking of setting weekly targets for my report and slowly divide the targets into reasonable sub-targets to work on in the weeks to keep myself accountable and maintain a good flow when working on my report.
+
+Adaptations of sudoku are a future objective to pursue for my project and would be key in further testing my solvers. I have been thinking about another extension which I am not yet sure if to work on but would be of great value to my FYP so I will mention this in my supervisor meeting and how my progress could deduce if it will fit in my projects timeline.  
+
+
+---
 12/02/2026
 
 I have been experimenting a bit with my GUI and have chosen to use a ComboBox to display the solvers I have available to the user. Alongside this I have divided my GUI into two panels, the left for the sudoku puzzle and buttons and the right to house the data/metrics gathered from the solvers to keep a clean layout. So far it is quite basic but a good proof of concept to begin with and discuss with my supervisor.  
