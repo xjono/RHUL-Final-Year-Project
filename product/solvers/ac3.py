@@ -1,5 +1,5 @@
 """
-This file contains the logic to solving a sudoku puzzle using AC3 (Arc Consistency algorithm #3).
+This file contains the logic to solving any CSP puzzle using AC3 (Arc Consistency algorithm #3).
 """
 
 from collections import deque
@@ -18,9 +18,11 @@ def ac3(csp: CSP):
         bool: True if arc consistency is maintained, False if domain becomes empty.
     """
 
+    # Creates a queue of all variable pairs in the CSP
     queue = deque([(Xi, Xj)
                   for Xi in csp.variables for Xj in csp.neighbours[Xi]])
 
+    # Loops through every pair and looks at their domains to see if any pruning can happen
     while queue:
         (Xi, Xj) = queue.popleft()
         if revise(csp, Xi, Xj):
@@ -31,6 +33,7 @@ def ac3(csp: CSP):
                 if Xk != Xj:
                     queue.append((Xk, Xi))
 
+    # Checks if any variable's domain has been reduced to a single value to use
     for var in csp.variables:
         if len(csp.domains[var]) == 1:
             csp.values[var] = csp.domains[var][0]

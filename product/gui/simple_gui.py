@@ -14,9 +14,10 @@ from PySide6.QtCore import Qt, QSize
 
 from core.sudoku_board import SudokuBoard as BackendSudokuBoard
 from core.validator import SudokuValidator
-from solvers.backtracking import BackTrackingSolver
 from core.sudoku_csp_adapter import board_to_CSP, update_board_from_csp
 from solvers.ac3 import ac3
+from solvers.backtracking_csp import backtracking
+from generate_puzzle.sudoku_generator import generate_puzzle
 
 font = QFont("Inter", 18, QFont.Weight.Bold)
 button_font = QFont("Inter", 14, QFont.Weight.Bold)
@@ -134,16 +135,6 @@ class SudokuBoardWidget(QWidget):
 
         for cell in self.cells.values():
             cell.clear()
-
-    def generate_random_numbers(self):  # temporary
-        """
-        Helper function mapped to Generate Button to fill the gui's board.
-        """
-
-        self.clear_board()
-        for cell in self.cells.values():
-            if random.random() < 0.25:  # each cell has a 25% chance of being set a number
-                cell.setText(f"{random.randint(1, 9)}")
 
     def display_puzzle(self, board_data):
         """
@@ -326,7 +317,7 @@ class SudokuWindow(QMainWindow):
         self.clear_button.clicked.connect(self.reset_metrics)
 
         self.generate_button.clicked.connect(
-            self.board.generate_static_template)
+            self.generate_random_numbers)
         self.generate_button.clicked.connect(self.reset_metrics)
 
         self.solve_button.clicked.connect(self.run_solver)
@@ -350,7 +341,7 @@ class SudokuWindow(QMainWindow):
         selected_solver = self.solver_options.currentText()
 
         if selected_solver == "Backtracking":
-            self._solve_backtracking(backend_board)
+            self._solve_backtracking_csp(backend_board)
         elif selected_solver == "AC3":
             self._solve_ac3(backend_board)
 
@@ -362,7 +353,7 @@ class SudokuWindow(QMainWindow):
         self.time_label.setText("Time: 0.0000s")
         self.cells_solved_num.setText("Cells solved: 0")
 
-    def _solve_backtracking(self, board):
+    def _solve_backtracking_csp(self, board):
         """
         Solver function for the GUI using backtracking
 
@@ -370,20 +361,22 @@ class SudokuWindow(QMainWindow):
             board: sudoku board data
         """
 
-        current_count = np.count_nonzero(board.grid)
-        solver = BackTrackingSolver()
         start_time = time.perf_counter()
-        if solver.solve(board):
-            solved_grid = board.get_grid().tolist()
-            self.board.display_puzzle(solved_grid)
+        csp_instance = board_to_CSP(board)
+        current_count = np.count_nonzero(board.grid)
 
+        if backtracking(csp_instance):
             end_time = time.perf_counter()
-            solved_count = np.count_nonzero(board.grid)
             elapsed_time = end_time - start_time
+
+            update_board_from_csp(board, csp_instance)
+
+            self.board.display_puzzle(board.get_grid().tolist())
+            tot_count = np.count_nonzero(board.grid)
 
             self.time_label.setText(f"Time: {elapsed_time:.4f}s")
             self.cells_solved_num.setText(
-                f"Cells solved: {solved_count - current_count}")
+                f"Cells solved: {tot_count - current_count}")
 
         else:
             QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
@@ -400,18 +393,39 @@ class SudokuWindow(QMainWindow):
         csp_instance = board_to_CSP(board)
         current_count = np.count_nonzero(board.grid)
 
-        success = ac3(csp_instance)
+        if ac3(csp_instance):
+            end_time = time.perf_counter()
+            elapsed_time = end_time - start_time
 
-        end_time = time.perf_counter()
-        elapsed_time = end_time - start_time
-
-        if success:
             update_board_from_csp(board, csp_instance)
             self.board.display_puzzle(board.get_grid().tolist())
+
             tot_count = np.count_nonzero(board.grid)
+            newly_solved = tot_count-current_count
+
             self.time_label.setText(f"Time: {elapsed_time:.4f}s")
             self.cells_solved_num.setText(
-                f"Cells solved: {tot_count - current_count}")
-            if tot_count < 81:
+                f"Cells solved: {newly_solved}")
+
+            if tot_count == 81:
                 QMessageBox.information(
-                    self, "Partial Solve", f"AC-3 managed to fill {tot_count-current_count} cell(s) and did not complete the puzzle. Another solver is required to finish it.")
+                    self, "Success", f"AC-3 fully solved the puzzle.")
+            elif newly_solved > 0:
+                QMessageBox.information(
+                    self, "Partial Solve", f"AC-3 managed to fill {newly_solved} cell(s), but cannot complete the puzzle. Another solver is required to finish it.")
+            else:
+                QMessageBox.information(
+                    self, "No Progress", f"AC-3 confirmed the board is consistent, but no single values could be deduced.")
+
+        else:
+            QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
+
+    def generate_random_numbers(self):
+        """
+        Helper function mapped to Generate Button to fill the gui's board.
+        """
+
+        self.board.clear_board
+        new_grid_data = generate_puzzle()
+        self.board.grid = new_grid_data
+        self.board.display_puzzle(new_grid_data.tolist())
