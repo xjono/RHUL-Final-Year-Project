@@ -3,6 +3,17 @@
 ### Jonathan Martin
 
 
+---
+02/03/2026
+
+It is the start of a new Sprint and I will be following the project plan as follows:
+
+- I will still be extending last weeks work on my Acyclic CG solver and attempt to get a full working solver by this Sprint
+
+- I got ahead of myself and looked into puzzle generators and have now got a working concept which gives me more time to work on my last remaining solver
+
+- Now that the generator is working I will also be thinking of how to create a test rig for my project (and if to use my generator for it or a pre-made dataset)
+
 
 ---
 24/02/2026
