@@ -14,10 +14,10 @@ from PySide6.QtCore import Qt, QSize
 
 from core.sudoku_board import SudokuBoard as BackendSudokuBoard
 from core.validator import SudokuValidator
-from solvers.backtracking import BackTrackingSolver
 from core.sudoku_csp_adapter import board_to_CSP, update_board_from_csp
 from solvers.ac3 import ac3
 from solvers.backtracking_csp import backtracking
+from generate_puzzle.sudoku_generator import generate_puzzle
 
 font = QFont("Inter", 18, QFont.Weight.Bold)
 button_font = QFont("Inter", 14, QFont.Weight.Bold)
@@ -135,16 +135,6 @@ class SudokuBoardWidget(QWidget):
 
         for cell in self.cells.values():
             cell.clear()
-
-    def generate_random_numbers(self):  # temporary
-        """
-        Helper function mapped to Generate Button to fill the gui's board.
-        """
-
-        self.clear_board()
-        for cell in self.cells.values():
-            if random.random() < 0.25:  # each cell has a 25% chance of being set a number
-                cell.setText(f"{random.randint(1, 9)}")
 
     def display_puzzle(self, board_data):
         """
@@ -327,7 +317,7 @@ class SudokuWindow(QMainWindow):
         self.clear_button.clicked.connect(self.reset_metrics)
 
         self.generate_button.clicked.connect(
-            self.board.generate_static_template)
+            self.generate_random_numbers)
         self.generate_button.clicked.connect(self.reset_metrics)
 
         self.solve_button.clicked.connect(self.run_solver)
@@ -429,3 +419,13 @@ class SudokuWindow(QMainWindow):
 
         else:
             QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
+
+    def generate_random_numbers(self):
+        """
+        Helper function mapped to Generate Button to fill the gui's board.
+        """
+
+        self.board.clear_board
+        new_grid_data = generate_puzzle()
+        self.board.grid = new_grid_data
+        self.board.display_puzzle(new_grid_data.tolist())
