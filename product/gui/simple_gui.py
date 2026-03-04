@@ -18,6 +18,7 @@ from core.sudoku_csp_adapter import board_to_CSP, update_board_from_csp
 from solvers.ac3 import ac3
 from solvers.backtracking_csp import backtracking
 from generate_puzzle.sudoku_generator import generate_puzzle
+from core.dataset_handler import get_kaggle_sudoku_puzzle
 
 font = QFont("Inter", 18, QFont.Weight.Bold)
 button_font = QFont("Inter", 14, QFont.Weight.Bold)
@@ -426,6 +427,17 @@ class SudokuWindow(QMainWindow):
         """
 
         self.board.clear_board
-        new_grid_data = generate_puzzle()
-        self.board.grid = new_grid_data
-        self.board.display_puzzle(new_grid_data.tolist())
+        use_dataset = False
+
+        if use_dataset:
+            new_grid_data = get_kaggle_sudoku_puzzle()
+            if new_grid_data is not None:
+                self.board.grid = new_grid_data
+                self.board.display_puzzle(new_grid_data.tolist())
+            else:
+                QMessageBox.warning(
+                    self, "Error", "Could not load puzzle from dataset.")
+        else:
+            new_grid_data = generate_puzzle()
+            self.board.grid = new_grid_data
+            self.board.display_puzzle(new_grid_data.tolist())
