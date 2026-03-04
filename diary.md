@@ -4,11 +4,20 @@
 
 
 ---
+04/03/2026
+
+In my previous diary log I mentioned I was going to work on my Acyclic CG solver which was a slight inaccuracy as in the previous supervisor meeting my supervisor and I talked about the features I would implement and what order roughly. The research on Acyclic CG is still useful and very relevant but what was originally planned was to cover the Z3 code from an AI module in the university. It would represent exploring "commercial code", and how it compares to my current solvers. 
+
+I have already started working on researching it and debating on whether to use the .z3 file or look into taking inspiration from it and implementing it into my project using the python package z3, in particular the Solver() class given. 
+
+This Friday I have organised a quick catchup meeting to discuss this and my report with my supervisor.
+
+---
 02/03/2026
 
 It is the start of a new Sprint and I will be following the project plan as follows:
 
-- I will still be extending last weeks work on my Acyclic CG solver and attempt to get a full working solver by this Sprint
+- I will still be extending last weeks work on my Z3 Solver (going to pause work on Acyclic CG) solver
 
 - I got ahead of myself and looked into puzzle generators and have now got a working concept which gives me more time to work on my last remaining solver
 
