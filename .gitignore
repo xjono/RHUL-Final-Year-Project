@@ -16,6 +16,9 @@ __pycache__/
 .pytest_cache/
 .coverage
 
+### Sudoku puzzle dataset ###
+sudoku_puzzles_test.csv
+
 ### Virtual Environment ###
 myenv/
 
