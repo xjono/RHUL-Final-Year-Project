@@ -4,6 +4,14 @@
 
 
 ---
+06/03/2026
+
+Today's catchup meeting was really useful and answered most if not all of my questions. In preperation for the meeting I had made some questions and now have made notes on how to work on them in my mini physical project diary. My supervisor gave me comments or hints in the meeting that I will go over and remember when going forward with my project work. I also asked when our final meeting would be (roughly the 20th of March).
+
+An important topic we covered today was the Acyclic Constraint Graph (CG) solver and cutset conditioning. The idea is to assign values to a specific subset of variables to break all the cycles in a CSP, allowing the solver to sweep through and finish the puzzle in a single pass without backtracking. While this was interesting to research, we concluded that it's highly impractical for Sudoku. This is because Sudoku cells are so deeply interconnected through overlapping row, column, and grid rules, that the constraint graph is completely full with cycles. An idea was to look into python packages like NetworkX to create the constraint graph but would still prove too difficult to solve the issue.
+
+
+---
 04/03/2026
 
 In my previous diary log I mentioned I was going to work on my Acyclic CG solver which was a slight inaccuracy as in the previous supervisor meeting my supervisor and I talked about the features I would implement and what order roughly. The research on Acyclic CG is still useful and very relevant but what was originally planned was to cover the Z3 code from an AI module in the university. It would represent exploring "commercial code", and how it compares to my current solvers. 
