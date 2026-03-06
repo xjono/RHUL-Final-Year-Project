@@ -3,11 +3,10 @@ GUI component for my Final year Project.
 """
 
 
-import random
 import numpy as np
 import time
 from PySide6.QtWidgets import (
-    QApplication, QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton, QHBoxLayout, QMessageBox, QComboBox, QVBoxLayout
+    QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton, QHBoxLayout, QMessageBox, QComboBox, QVBoxLayout
 )
 from PySide6.QtGui import QFont, QIntValidator
 from PySide6.QtCore import Qt, QSize
@@ -17,6 +16,7 @@ from core.validator import SudokuValidator
 from core.sudoku_csp_adapter import board_to_CSP, update_board_from_csp
 from solvers.ac3 import ac3
 from solvers.backtracking_csp import backtracking
+from solvers.z3_solver import solve_sudoku_with_z3
 from generate_puzzle.sudoku_generator import generate_puzzle
 
 font = QFont("Inter", 18, QFont.Weight.Bold)
@@ -223,7 +223,7 @@ class SudokuWindow(QMainWindow):
         data_button_layout.setSpacing(15)
 
         self.solver_options = QComboBox()
-        self.solver_options.addItems(["Backtracking", "AC3"])
+        self.solver_options.addItems(["Backtracking", "AC3", "Z3"])
         self.solver_options.setFixedSize(150, 45)
 
         self.solve_button = QPushButton("Solve")
@@ -344,6 +344,8 @@ class SudokuWindow(QMainWindow):
             self._solve_backtracking_csp(backend_board)
         elif selected_solver == "AC3":
             self._solve_ac3(backend_board)
+        elif selected_solver == "Z3":
+            self._solve_z3(gui_data)
 
     def reset_metrics(self):
         """
@@ -429,3 +431,25 @@ class SudokuWindow(QMainWindow):
         new_grid_data = generate_puzzle()
         self.board.grid = new_grid_data
         self.board.display_puzzle(new_grid_data.tolist())
+
+    def _solve_z3(self, board_data):
+        """
+        Solver function for the GUI using Z3.
+        """
+        start_time = time.perf_counter()
+
+        solved_board = solve_sudoku_with_z3(board_data)
+
+        end_time = time.perf_counter()
+        elapsed_time = end_time - start_time
+
+        if solved_board:
+            starting_clues = sum(
+                1 for row in board_data for val in row if val != 0)
+
+            self.board.display_puzzle(solved_board)
+            self.time_label.setText(f"Time: {elapsed_time:.4f}s")
+            self.cells_solved_num.setText(
+                f"Cells solved: {81 - starting_clues}")
+        else:
+            QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
