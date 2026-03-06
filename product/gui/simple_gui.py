@@ -3,11 +3,10 @@ GUI component for my Final year Project.
 """
 
 
-import random
 import numpy as np
 import time
 from PySide6.QtWidgets import (
-    QApplication, QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton, QHBoxLayout, QMessageBox, QComboBox, QVBoxLayout
+    QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton, QHBoxLayout, QMessageBox, QComboBox, QVBoxLayout
 )
 from PySide6.QtGui import QFont, QIntValidator
 from PySide6.QtCore import Qt, QSize
@@ -19,8 +18,6 @@ from solvers.ac3 import ac3
 from solvers.backtracking_csp import backtracking
 from solvers.z3_solver import solve_sudoku_with_z3
 from generate_puzzle.sudoku_generator import generate_puzzle
-
-from z3 import Int, Solver, Distinct, sat
 
 font = QFont("Inter", 18, QFont.Weight.Bold)
 button_font = QFont("Inter", 14, QFont.Weight.Bold)
