@@ -23,7 +23,7 @@ def get_kaggle_sudoku_puzzle(filename="sudoku_puzzles_test.csv"):
         df = pd.read_csv(target_csv_path, dtype=str)
     except FileNotFoundError:
         print(
-            f"Error: Could not find the file at {target_csv_path}\n Using the app's built in sudoku generator")
+            f"Could not find the dataset at {target_csv_path}.\n Using the app's built in sudoku generator")
         return None, False
 
     random_index = random.randint(0, len(df)-1)
