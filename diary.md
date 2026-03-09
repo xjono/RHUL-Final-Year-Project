@@ -4,6 +4,15 @@
 
 
 ---
+09/03/2026
+
+I am half way through the current sprint 4 and can confidently say I am following my Term 2 timeline quite well. All major work on my solvers is complete but I will keep an eye if any small adjustments or doc-strings are missing to maintain my code. 
+
+This week I will carry on working on my sudoku puzzle generator and my projects test rig. An issue though with my current puzzle generator is it is biased to my backtracking solver and I will need to fix this to ensure fair and correct testing. I will need to try find a more appropriate logic to generating puzzles. 
+
+Testing each solver and recording the data is vital to my project and I want to make sure I analyse this well in my report. I have given some thought to this already and I'm thinking of looking into the time and memory used of each solver. 
+
+---
 06/03/2026
 
 Today's catchup meeting was really useful and answered most if not all of my questions. In preperation for the meeting I had made some questions and now have made notes on how to work on them in my mini physical project diary. My supervisor gave me comments or hints in the meeting that I will go over and remember when going forward with my project work. I also asked when our final meeting would be (roughly the 20th of March).
