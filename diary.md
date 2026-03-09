@@ -57,7 +57,7 @@ In the previous log I fogot to mention some other topics dicussed in the supervi
 ---
 17/02/2026
 
-This week marks the beginning of sprint 5, with the primary goal of investigating a new solver for my FYP. I am going to extend Mondays spike session to look further into planning my requirements as my supervisor meeting today helped lots with clearing things up. I am slowly grasping the concept of Acyclic CG and how it looks at solving CSPs. 
+This week marks the beginning of Sprint 3, with the primary goal of investigating a new solver for my FYP. I am going to extend Mondays spike session to look further into planning my requirements as my supervisor meeting today helped lots with clearing things up. I am slowly grasping the concept of Acyclic CG and how it looks at solving CSPs. 
 
 I am thinking of setting weekly targets for my report and slowly divide the targets into reasonable sub-targets to work on in the weeks to keep myself accountable and maintain a good flow when working on my report.
 
