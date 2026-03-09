@@ -318,7 +318,7 @@ class SudokuWindow(QMainWindow):
         self.clear_button.clicked.connect(self.reset_metrics)
 
         self.generate_button.clicked.connect(
-            self.generate_random_numbers)
+            self.generate_new_puzzle)
         self.generate_button.clicked.connect(self.reset_metrics)
 
         self.solve_button.clicked.connect(self.run_solver)
@@ -421,16 +421,15 @@ class SudokuWindow(QMainWindow):
         else:
             QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
 
-    def generate_random_numbers(self):
+    def generate_new_puzzle(self):
         """
         Helper function mapped to Generate Button to fill the gui's board.
         """
 
         self.board.clear_board
-        use_dataset = False
+        new_grid_data, dataset = get_kaggle_sudoku_puzzle()
 
-        if use_dataset:
-            new_grid_data = get_kaggle_sudoku_puzzle()
+        if dataset:
             if new_grid_data is not None:
                 self.board.grid = new_grid_data
                 self.board.display_puzzle(new_grid_data.tolist())

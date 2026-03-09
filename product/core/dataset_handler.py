@@ -14,17 +14,17 @@ def get_kaggle_sudoku_puzzle(filename="sudoku_puzzles_test.csv"):
     Reads the Kaggle Sudoku CSV file and picks a random puzzle to return for the GUI to display.
     """
 
-    # Need to ask supervisor on how to store datasets
     current_folder = os.path.dirname(os.path.abspath(__file__))
     target_csv_path = os.path.join(
-        current_folder, "..", "..", "documents", filename)
+        current_folder, "..", "..", "documents", "datasets", filename)
     target_csv_path = os.path.abspath(target_csv_path)
 
     try:
         df = pd.read_csv(target_csv_path, dtype=str)
     except FileNotFoundError:
-        print(f"Error: Could not find the file at {target_csv_path}")
-        return None
+        print(
+            f"Error: Could not find the file at {target_csv_path}\n Using the app's built in sudoku generator")
+        return None, False
 
     random_index = random.randint(0, len(df)-1)
     row = df.iloc[random_index]
@@ -36,4 +36,4 @@ def get_kaggle_sudoku_puzzle(filename="sudoku_puzzles_test.csv"):
     # solution_str = str(row['solutions'])
     # solution_grid = np.array([int(char) for char in solution_str]).reshape((9, 9))
 
-    return puzzle_grid
+    return puzzle_grid, True
