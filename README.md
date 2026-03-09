@@ -34,10 +34,14 @@ My project will have the basic requirements for any sudoku puzzle but will be fo
     source myenv/bin/activate # LINUX
     ```
 
-4. Once activated to install all the libraries needed run
+3. Once activated to install all the libraries needed run
     ```
     pip install -r requirements.txt
     ```
+
+4. If you want to use the dataset (optional) to generate the puzzles you will need to visit this website -> [dataset](https://www.kaggle.com/datasets/bryanpark/sudoku/data) and download the dataset as a zip from the download button on the top right. 
+
+5. Then once dowloaded extract the csv from the zip and place it in the folder "datasets" in the documents folder. (if non-existant create it) 
 
 ## Project Layout
 

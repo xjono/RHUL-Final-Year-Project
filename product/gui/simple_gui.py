@@ -18,6 +18,7 @@ from solvers.ac3 import ac3
 from solvers.backtracking_csp import backtracking
 from solvers.z3_solver import solve_sudoku_with_z3
 from generate_puzzle.sudoku_generator import generate_puzzle
+from core.dataset_handler import get_kaggle_sudoku_puzzle
 
 font = QFont("Inter", 18, QFont.Weight.Bold)
 button_font = QFont("Inter", 14, QFont.Weight.Bold)
@@ -317,7 +318,7 @@ class SudokuWindow(QMainWindow):
         self.clear_button.clicked.connect(self.reset_metrics)
 
         self.generate_button.clicked.connect(
-            self.generate_random_numbers)
+            self.generate_new_puzzle)
         self.generate_button.clicked.connect(self.reset_metrics)
 
         self.solve_button.clicked.connect(self.run_solver)
@@ -422,15 +423,25 @@ class SudokuWindow(QMainWindow):
         else:
             QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
 
-    def generate_random_numbers(self):
+    def generate_new_puzzle(self):
         """
         Helper function mapped to Generate Button to fill the gui's board.
         """
 
         self.board.clear_board
-        new_grid_data = generate_puzzle()
-        self.board.grid = new_grid_data
-        self.board.display_puzzle(new_grid_data.tolist())
+        new_grid_data, dataset = get_kaggle_sudoku_puzzle()
+
+        if dataset:
+            if new_grid_data is not None:
+                self.board.grid = new_grid_data
+                self.board.display_puzzle(new_grid_data.tolist())
+            else:
+                QMessageBox.warning(
+                    self, "Error", "Could not load puzzle from dataset.")
+        else:
+            new_grid_data = generate_puzzle()
+            self.board.grid = new_grid_data
+            self.board.display_puzzle(new_grid_data.tolist())
 
     def _solve_z3(self, board_data):
         """

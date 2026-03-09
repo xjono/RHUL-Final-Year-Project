@@ -2,4 +2,5 @@ numpy
 PySide6
 pytest
 pytest-cov
+pandas
 z3
