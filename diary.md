@@ -4,6 +4,14 @@
 
 
 ---
+13/03/2026
+
+After a busy week, I have made an update addressing the biased puzzle generator. I'm keeping it because it addresses my final deliverable of generating unique-solution puzzles and can still be used when comparing solvers, looking at how they all approach a puzzle and reach the same solution. Moving forward, my testing strategy will compare my solvers performance accross these type of puzzles: (generated unique, generated random, external dataset and larger grids). 
+
+Each will play a role in determining the solvers pros and cons and how they all compare in terms of coverage, time taken and memory used. I have been dedicating more time to my report this week and will soon be making the skeleton for my data collection chapter. I plan to ask my supervisor in the next week for some feedback on a snippet of my testing as a proof of concept and see if there are any changes needed or comments to address my testing strategy.
+
+
+---
 09/03/2026
 
 I am half way through the current sprint 4 and can confidently say I am following my Term 2 timeline quite well. All major work on my solvers is complete but I will keep an eye if any small adjustments or doc-strings are missing to maintain my code. 
