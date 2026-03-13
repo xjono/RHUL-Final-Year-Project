@@ -17,7 +17,8 @@ from core.sudoku_csp_adapter import board_to_CSP, update_board_from_csp
 from solvers.ac3 import ac3
 from solvers.backtracking_csp import backtracking
 from solvers.z3_solver import solve_sudoku_with_z3
-from generate_puzzle.sudoku_generator import generate_puzzle
+from generate_puzzle.sudoku_generator_single_solution import generate_puzzle
+from generate_puzzle.sudoku_generator_random import SudokuMutator
 from core.dataset_handler import get_kaggle_sudoku_puzzle
 
 font = QFont("Inter", 18, QFont.Weight.Bold)
@@ -439,9 +440,15 @@ class SudokuWindow(QMainWindow):
                 QMessageBox.warning(
                     self, "Error", "Could not load puzzle from dataset.")
         else:
-            new_grid_data = generate_puzzle()
-            self.board.grid = new_grid_data
+            # new "unbiased" random puzzle generator
+            mutator = SudokuMutator()
+            new_grid_data = mutator.generate_new_puzzle(target_clues=45)
             self.board.display_puzzle(new_grid_data.tolist())
+
+            # old "biased" method - still worth keeping to test single solution
+            # new_grid_data = generate_puzzle()
+            # self.board.grid = new_grid_data
+            # self.board.display_puzzle(new_grid_data.tolist())
 
     def _solve_z3(self, board_data):
         """
