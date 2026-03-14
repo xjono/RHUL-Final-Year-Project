@@ -308,7 +308,9 @@ class SudokuWindow(QMainWindow):
 
         self.time_label = QLabel("Time: 0.0000s")
         self.cells_solved_num = QLabel("Cells solved: 0")
+        self.puzzle_status = QLabel("Board status: In progress...")
 
+        self.right_sidebar_layout.addWidget(self.puzzle_status)
         self.right_sidebar_layout.addWidget(self.time_label)
         self.right_sidebar_layout.addWidget(self.cells_solved_num)
 
@@ -336,6 +338,7 @@ class SudokuWindow(QMainWindow):
         backend_board = BackendSudokuBoard(gui_data)
 
         if not SudokuValidator.is_valid(SudokuValidator, backend_board.get_grid()):
+            self.puzzle_status.setText("Board status: Cannot solve")
             QMessageBox.warning(
                 self, "ERROR", "This puzzle cannot be solved! There is an already existing duplicate")
             return
@@ -356,6 +359,7 @@ class SudokuWindow(QMainWindow):
 
         self.time_label.setText("Time: 0.0000s")
         self.cells_solved_num.setText("Cells solved: 0")
+        self.puzzle_status.setText("Board status: In progress...")
 
     def _solve_backtracking_csp(self, board):
         """
@@ -378,11 +382,13 @@ class SudokuWindow(QMainWindow):
             self.board.display_puzzle(board.get_grid().tolist())
             tot_count = np.count_nonzero(board.grid)
 
+            self.puzzle_status.setText("Board status: Solved!")
             self.time_label.setText(f"Time: {elapsed_time:.4f}s")
             self.cells_solved_num.setText(
                 f"Cells solved: {tot_count - current_count}")
 
         else:
+            self.puzzle_status.setText("Board status: Impossible to solve!")
             QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
 
     def _solve_ac3(self, board):
@@ -412,12 +418,15 @@ class SudokuWindow(QMainWindow):
                 f"Cells solved: {newly_solved}")
 
             if tot_count == 81:
+                self.puzzle_status.setText("Board status: Solved!")
                 QMessageBox.information(
                     self, "Success", f"AC-3 fully solved the puzzle.")
             elif newly_solved > 0:
+                self.puzzle_status.setText("Board status: Partially solved!")
                 QMessageBox.information(
                     self, "Partial Solve", f"AC-3 managed to fill {newly_solved} cell(s), but cannot complete the puzzle. Another solver is required to finish it.")
             else:
+                self.puzzle_status.setText("Board status: Cannot solve")
                 QMessageBox.information(
                     self, "No Progress", f"AC-3 confirmed the board is consistent, but no single values could be deduced.")
 
@@ -466,8 +475,10 @@ class SudokuWindow(QMainWindow):
                 1 for row in board_data for val in row if val != 0)
 
             self.board.display_puzzle(solved_board)
+            self.puzzle_status.setText("Board status: Solved!")
             self.time_label.setText(f"Time: {elapsed_time:.4f}s")
             self.cells_solved_num.setText(
                 f"Cells solved: {81 - starting_clues}")
         else:
+            self.puzzle_status.setText("Board status: Cannot solve")
             QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
