@@ -4,6 +4,13 @@
 
 
 ---
+16/03/2026
+
+Sprint 4 has come to an end and Sprint 5 has started. It is my longest sprint being three weeks instead of two as it is my last push to fully finish my FYP. I am at a good state with testing and will send a draft to my supervisor for him to see my progress. I will also be dedicating much more time to my report these last coming weeks. In this sprint the target is to finish any work from previous sprints, look into improving the GUI and possibly look at variations of sudoku to test. 
+
+The dataset I am using was made in the aim to train Neural Networks and had a huge amount of easy puzzles for it to learn. In my case though that amount is not required and I can easily spot a pattern/gather useful data from a much smaller portion. I have trimmed the data down and began using it to compare my solvers, so far as they are easy all solvers find a final solution but this is still useful as it gives me an idea of how many target_clues AC3 needs or how long each take when solving "easy" puzzles. 
+
+---
 13/03/2026
 
 After a busy week, I have made an update addressing the biased puzzle generator. I'm keeping it because it addresses my final deliverable of generating unique-solution puzzles and can still be used when comparing solvers, looking at how they all approach a puzzle and reach the same solution. Moving forward, my testing strategy will compare my solvers performance accross these type of puzzles: (generated unique, generated random, external dataset and larger grids). 
