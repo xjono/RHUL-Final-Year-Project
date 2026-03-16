@@ -418,6 +418,7 @@ class SudokuWindow(QMainWindow):
                 QMessageBox.information(
                     self, "Partial Solve", f"AC-3 managed to fill {newly_solved} cell(s), but cannot complete the puzzle. Another solver is required to finish it.")
             else:
+                self.time_label.setText(f"Time: N/A")
                 QMessageBox.information(
                     self, "No Progress", f"AC-3 confirmed the board is consistent, but no single values could be deduced.")
 
@@ -430,7 +431,8 @@ class SudokuWindow(QMainWindow):
         """
 
         self.board.clear_board
-        new_grid_data, dataset = get_kaggle_sudoku_puzzle()
+        new_grid_data, dataset = get_kaggle_sudoku_puzzle(
+            filename="sudoku_puzzles_test.csv")
 
         if dataset:
             if new_grid_data is not None:
