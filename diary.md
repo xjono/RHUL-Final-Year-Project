@@ -4,6 +4,23 @@
 
 
 ---
+13/03/2026
+
+After a busy week, I have made an update addressing the biased puzzle generator. I'm keeping it because it addresses my final deliverable of generating unique-solution puzzles and can still be used when comparing solvers, looking at how they all approach a puzzle and reach the same solution. Moving forward, my testing strategy will compare my solvers performance accross these type of puzzles: (generated unique, generated random, external dataset and larger grids). 
+
+Each will play a role in determining the solvers pros and cons and how they all compare in terms of coverage, time taken and memory used. I have been dedicating more time to my report this week and will soon be making the skeleton for my data collection chapter. I plan to ask my supervisor in the next week for some feedback on a snippet of my testing as a proof of concept and see if there are any changes needed or comments to address my testing strategy.
+
+
+---
+09/03/2026
+
+I am half way through the current sprint 4 and can confidently say I am following my Term 2 timeline quite well. All major work on my solvers is complete but I will keep an eye if any small adjustments or doc-strings are missing to maintain my code. 
+
+This week I will carry on working on my sudoku puzzle generator and my projects test rig. An issue though with my current puzzle generator is it is biased to my backtracking solver and I will need to fix this to ensure fair and correct testing. I will need to try find a more appropriate logic to generating puzzles. 
+
+Testing each solver and recording the data is vital to my project and I want to make sure I analyse this well in my report. I have given some thought to this already and I'm thinking of looking into the time and memory used of each solver. 
+
+---
 06/03/2026
 
 Today's catchup meeting was really useful and answered most if not all of my questions. In preperation for the meeting I had made some questions and now have made notes on how to work on them in my mini physical project diary. My supervisor gave me comments or hints in the meeting that I will go over and remember when going forward with my project work. I also asked when our final meeting would be (roughly the 20th of March).
@@ -57,7 +74,7 @@ In the previous log I fogot to mention some other topics dicussed in the supervi
 ---
 17/02/2026
 
-This week marks the beginning of sprint 5, with the primary goal of investigating a new solver for my FYP. I am going to extend Mondays spike session to look further into planning my requirements as my supervisor meeting today helped lots with clearing things up. I am slowly grasping the concept of Acyclic CG and how it looks at solving CSPs. 
+This week marks the beginning of Sprint 3, with the primary goal of investigating a new solver for my FYP. I am going to extend Mondays spike session to look further into planning my requirements as my supervisor meeting today helped lots with clearing things up. I am slowly grasping the concept of Acyclic CG and how it looks at solving CSPs. 
 
 I am thinking of setting weekly targets for my report and slowly divide the targets into reasonable sub-targets to work on in the weeks to keep myself accountable and maintain a good flow when working on my report.
 
