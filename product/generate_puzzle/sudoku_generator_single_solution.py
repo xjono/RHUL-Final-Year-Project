@@ -11,7 +11,7 @@ from core.sudoku_board import SudokuBoard as BackendSudokuBoard
 # target clues can be changed to set a certain difficulty
 # for example if a puzzle will be "Easy, Medium or Hard" I can use corresponding values "45, 35, 25" to match the chosen difficulty
 # (17 being the absolute minimum for a unique puzzle that has only one solution)
-def generate_puzzle(target_clues=45):
+def generate_puzzle(target_clues):
     """
     Function that will generate a randomized complete puzzle and remove numbers until it has the set number of clues and has a unique solution. 
     Using a backtracking solver to check it is still unique and possible to solve at each stage.

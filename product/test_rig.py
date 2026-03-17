@@ -21,14 +21,37 @@ from solvers.ac3 import ac3
 from solvers.z3_solver import solve_sudoku_with_z3
 
 
-def generate_puzzles(num_of_puzzles):
+def pre_generate_puzzle_test_set(filename="my_test_puzzles.csv"):
     """
-    Creates X amount of puzzles using my puzzle_generator
+    Creates X amount of puzzles using my puzzle_generator, saving the puzzles in a string format in a csv file. 
 
     Args:
         num_of_puzzles (int): number of puzzles to generate
     """
-    pass
+
+    puzzles = [
+        ("Easy", 45, 100),
+        ("Medium", 35, 75),
+        ("Hard", 25, 30)
+    ]
+
+    with open(filename, mode='w', newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow(["Puzzle_ID", "difficulty", "clues", "quizzes"])
+        puzzle_count = 0
+
+        for difficulty, num_target_clues, num_puzzles in puzzles:
+            print(f"Generating {num_puzzles} {difficulty} puzzles...")
+            for i in range(num_puzzles):
+                grid = generate_single_solution_puzzle(
+                    target_clues=num_target_clues)
+                puzzle_str = "".join(map(str, grid.flatten()))
+                actual_clues = np.count_nonzero(grid)
+                writer.writerow([puzzle_count, difficulty,
+                                actual_clues, puzzle_str])
+                puzzle_count += 1
+
+        print(f"Finished! {puzzle_count} puzzles saved to {filename}")
 
 
 def run_benchmark_dataset_():
@@ -112,8 +135,74 @@ def run_benchmark_dataset_():
     print(f"Min/Max Clues: {min(all_clue_counts)} / {max(all_clue_counts)}")
 
 
-def run_benchmark2():
-    pass
+def run_benchmark_generated_single_solution():
+    """
+    This benchmark test uses our unique generated sudoku puzzles to test the solvers time taken and memory used.
+    Note: We do not use their coverage (solved or not) as a metric as this generator is biased to backtracking.  
+    2nd Note: Generating puzzles can take quite a long time with the generator used in this case as we always verify if the puzzle is unique and need to recursively solve it at each stage. 
+    That is why I have saved the generated puzzles and using a csv file to save them, to avoid the overhead of generating medium-hard puzzles.
+    """
+
+    results = []
+
+    print(f"Using my unique generated puzzles to test solvers:")
+
+    filename = "my_test_puzzles.csv"
+
+    current_folder = os.path.dirname(os.path.abspath(__file__))
+    target_csv_path = os.path.join(
+        current_folder, "..", "documents", "datasets", filename)
+    target_csv_path = os.path.abspath(target_csv_path)
+
+    try:
+        df = pd.read_csv(target_csv_path, dtype=str)
+    except FileNotFoundError:
+        print(
+            f"Could not find the dataset at {target_csv_path}.\n Skipping this benchmark test.")
+        return None
+
+    for i in range(len(df)-1):
+        row = df.iloc[i]
+        puzzle_str = str(row['quizzes'])
+        puzzle_grid = np.array([int(char)
+                               for char in puzzle_str]).reshape((9, 9))
+
+        puzzle_results = {"Puzzle_ID": str(row['Puzzle_ID'])}
+
+        # --- TEST BACKTRACKING ---
+        board_bt = SudokuBoard(copy.deepcopy(puzzle_grid))
+        csp_bt = board_to_CSP(board_bt)
+        start_bt = time.perf_counter()
+        backtracking(csp_bt)
+        puzzle_results["Backtracking_Time"] = time.perf_counter() - start_bt
+        # puzzle_results["Backtracking_Memory"] = Mem
+
+        # --- TEST AC-3 ---
+        board_ac3 = SudokuBoard(copy.deepcopy(puzzle_grid))
+        csp_ac3 = board_to_CSP(board_ac3)
+        start_ac3 = time.perf_counter()
+        ac3(csp_ac3)
+        update_board_from_csp(board_ac3, csp_ac3)
+        ac3_solved = np.count_nonzero(board_ac3.grid) == 81
+        puzzle_results["AC3_Time"] = time.perf_counter() - start_ac3
+        # puzzle_results["AC3_Memory"] = Mem
+
+        # --- TEST Z3 ---
+        board_z3 = copy.deepcopy(puzzle_grid)
+        start_z3 = time.perf_counter()
+        result_z3_board = solve_sudoku_with_z3(board_z3)
+        puzzle_results["Z3_Time"] = time.perf_counter() - start_z3
+        # puzzle_results["Z3_Memory"] = Mem
+
+        results.append(puzzle_results)
+
+    csv_file = f"benchmark_results_unique_generated.csv"
+    with open(csv_file, mode='w', newline='') as file:
+        writer = csv.DictWriter(file, fieldnames=results[0].keys())
+        writer.writeheader()
+        writer.writerows(results)
+
+    print(f"Benchmarking complete! Results saved to {csv_file}")
 
 
 def run_benchmark3():
@@ -125,4 +214,6 @@ def run_benchmark4():
 
 
 if __name__ == "__main__":
+    pre_generate_puzzle_test_set()
     run_benchmark_dataset_()
+    run_benchmark_generated_single_solution()
