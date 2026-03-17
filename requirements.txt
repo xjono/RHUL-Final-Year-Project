@@ -3,4 +3,5 @@ PySide6
 pytest
 pytest-cov
 pandas
-z3
+z3-solver
+psutil
