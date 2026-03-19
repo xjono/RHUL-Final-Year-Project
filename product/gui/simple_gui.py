@@ -170,26 +170,6 @@ class SudokuBoardWidget(QWidget):
 
         return board_data
 
-    def generate_static_template(self):
-        """
-        Helper function to generate a static sudoku puzzle to test with (need to look into how to store/generate puzzles)
-        """
-
-        self.clear_board()
-
-        sudoku_puzzle = [
-            [6, 5, 9, 0, 1, 0, 2, 8, 0],
-            [1, 0, 0, 0, 5, 0, 0, 3, 0],
-            [2, 0, 0, 8, 0, 0, 0, 1, 0],
-            [0, 0, 0, 1, 3, 5, 0, 7, 0],
-            [8, 0, 0, 9, 0, 0, 0, 0, 2],
-            [0, 0, 3, 0, 7, 8, 6, 4, 0],
-            [3, 0, 2, 0, 0, 9, 0, 0, 4],
-            [0, 0, 0, 0, 0, 1, 8, 0, 0],
-            [0, 0, 8, 7, 6, 0, 0, 0, 0]
-        ]
-        self.display_puzzle(sudoku_puzzle)
-
 
 class SudokuWindow(QMainWindow):
     """
