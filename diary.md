@@ -3,6 +3,11 @@
 ### Jonathan Martin
 
 
+---
+23/03/2026
+
+This week marks the last week before my coding freeze. The test-rig is still in development. My supervisor approved the testing strategy and provided some feedback via email. My priority is to keep working on my test rig and address these comments to then show my results during Thursday's final meeting. The deadline is getting closer and I am aiming to continue with a constant steady workflow as now I have also almost finished my other coursework projects.
+
 
 ---
 19/03/2026
