@@ -22,12 +22,13 @@ from solvers.ac3 import ac3
 from solvers.z3_solver import solve_sudoku_with_z3
 
 
-def pre_generate_puzzle_test_set(filename="my_test_puzzles.csv"):
+def pre_generate_unique_puzzle_test_set(filename="unique_test_puzzles.csv"):
     """
-    Creates X amount of puzzles using my puzzle_generator, saving the puzzles in a string format in a csv file. 
+    Creates 205 puzzles using my unique puzzle_generator, saving the puzzles in a string format in a csv file.
+    The aim of this is to use these puzzles to see how my solvers compete when reaching the same solution.
 
     Args:
-        num_of_puzzles (int): number of puzzles to generate
+        filename (csv): new name of the file generated
     """
 
     puzzles = [
@@ -43,7 +44,7 @@ def pre_generate_puzzle_test_set(filename="my_test_puzzles.csv"):
 
         for difficulty, num_target_clues, num_puzzles in puzzles:
             print(f"Generating {num_puzzles} {difficulty} puzzles...")
-            for i in range(num_puzzles):
+            for _ in range(num_puzzles):
                 grid = generate_single_solution_puzzle(
                     target_clues=num_target_clues)
                 puzzle_str = "".join(map(str, grid.flatten()))
@@ -53,6 +54,90 @@ def pre_generate_puzzle_test_set(filename="my_test_puzzles.csv"):
                 puzzle_count += 1
 
         print(f"Finished! {puzzle_count} puzzles saved to {filename}")
+
+
+def pre_generate_random_puzzle_test_set(filename="coverage_test_puzzles.csv"):
+    """
+    Creates 750 puzzles using my randomized puzzle_generator, saving the puzzles in a string format in a csv file. 
+    The aim of this is to instead compare how each solver manages to solve a variety of puzzles varying in density but now being open to find any valid solution.
+
+    Args:
+        filename (csv): new name of the file generated
+    """
+
+    # The clue density will range from 45 to 17 at decrements of -2 clues
+    target_clue_ranges = range(45, 15, -2)
+    puzzles_per_target = 50
+    mutator = SudokuMutator()
+
+    with open(filename, mode='w', newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow(["Puzzle_ID", "target_clues", "clues", "quizzes"])
+        puzzle_count = 0
+
+        for target in target_clue_ranges:
+            print(
+                f"Generating {puzzles_per_target} puzzles with {target} clues...")
+            for _ in range(puzzles_per_target):
+                grid = mutator.generate_new_puzzle(target_clues=target)
+                puzzle_str = "".join(map(str, grid.flatten()))
+                writer.writerow([puzzle_count, target, puzzle_str])
+                puzzle_count += 1
+
+        print(f"Finished! {puzzle_count} puzzles saved to {filename}")
+
+
+def use_backtracking(puzzle_grid):
+    """
+    Function that calls my backtracking solver on a sudoku puzzle.
+    This will track the time taken, if the puzzle is solved and the peak in memory used.
+    """
+    board_bt = SudokuBoard(copy.deepcopy(puzzle_grid))
+    csp_bt = board_to_CSP(board_bt)
+    tracemalloc.start()
+    start_bt = time.perf_counter()
+    bt_solved = backtracking(csp_bt)
+    bt_time = time.perf_counter() - start_bt
+    current_mem, peak_mem = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+
+    return bt_time, bt_solved, peak_mem / (1024 * 1024)
+
+
+def use_ac3(puzzle_grid):
+    """
+    Function that calls my ac3 solver on a sudoku puzzle.
+    This will track the time taken, if the puzzle is solved and the peak in memory used.
+    """
+    board_ac3 = SudokuBoard(copy.deepcopy(puzzle_grid))
+    csp_ac3 = board_to_CSP(board_ac3)
+    tracemalloc.start()
+    start_ac3 = time.perf_counter()
+    ac3(csp_ac3)
+    ac3_time = time.perf_counter() - start_ac3
+    current_mem, peak_mem = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    update_board_from_csp(board_ac3, csp_ac3)
+    ac3_solved = np.count_nonzero(board_ac3.grid) == 81
+
+    return ac3_time, ac3_solved, peak_mem / (1024 * 1024)
+
+
+def use_z3(puzzle_grid):
+    """
+    Function that calls my z3 solver on a sudoku puzzle.
+    This will track the time taken, if the puzzle is solved and the peak in memory used.
+    """
+    board_z3 = puzzle_grid.copy()
+    tracemalloc.start()
+    start_z3 = time.perf_counter()
+    result_z3_board = solve_sudoku_with_z3(board_z3)
+    z3_time = time.perf_counter() - start_z3
+    current_mem, peak_mem = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    z3_solved = np.count_nonzero(result_z3_board) == 81
+
+    return z3_time, z3_solved, peak_mem / (1024 * 1024)
 
 
 def run_benchmark_dataset():
@@ -94,45 +179,22 @@ def run_benchmark_dataset():
         all_clue_counts.append(np.count_nonzero(puzzle_grid))
 
         # --- TEST BACKTRACKING ---
-        board_bt = SudokuBoard(copy.deepcopy(puzzle_grid))
-        csp_bt = board_to_CSP(board_bt)
-        tracemalloc.start()
-        start_bt = time.perf_counter()
-        bt_solved = backtracking(csp_bt)
-        bt_time = time.perf_counter() - start_bt
-        current_mem, peak_mem = tracemalloc.get_traced_memory()
-        tracemalloc.stop()
+        bt_time, bt_solved, peak_mem = use_backtracking(puzzle_grid)
         puzzle_results["Backtracking_Time"] = bt_time
         puzzle_results["Backtracking_Solved"] = bt_solved
-        puzzle_results["Backtracking_Peak_Memory"] = peak_mem / (1024 * 1024)
+        puzzle_results["Backtracking_Peak_Memory"] = peak_mem
 
         # --- TEST AC-3 ---
-        board_ac3 = SudokuBoard(copy.deepcopy(puzzle_grid))
-        csp_ac3 = board_to_CSP(board_ac3)
-        tracemalloc.start()
-        start_ac3 = time.perf_counter()
-        ac3(csp_ac3)
-        ac3_time = time.perf_counter() - start_ac3
-        current_mem, peak_mem = tracemalloc.get_traced_memory()
-        tracemalloc.stop()
-        update_board_from_csp(board_ac3, csp_ac3)
-        ac3_solved = np.count_nonzero(board_ac3.grid) == 81
+        ac3_time, ac3_solved, peak_mem = use_ac3(puzzle_grid)
         puzzle_results["AC3_Time"] = ac3_time
         puzzle_results["AC3_Solved"] = ac3_solved
-        puzzle_results["AC3_Peak_Memory"] = peak_mem / (1024 * 1024)
+        puzzle_results["AC3_Peak_Memory"] = peak_mem
 
         # --- TEST Z3 ---
-        board_z3 = puzzle_grid.copy()
-        tracemalloc.start()
-        start_z3 = time.perf_counter()
-        result_z3_board = solve_sudoku_with_z3(board_z3)
-        z3_time = time.perf_counter() - start_z3
-        current_mem, peak_mem = tracemalloc.get_traced_memory()
-        tracemalloc.stop()
-        z3_solved = np.count_nonzero(result_z3_board) == 81
+        z3_time, z3_solved, peak_mem = use_z3(puzzle_grid)
         puzzle_results["Z3_Time"] = z3_time
         puzzle_results["Z3_Solved"] = z3_solved
-        puzzle_results["Z3_Peak_Memory"] = peak_mem / (1024 * 1024)
+        puzzle_results["Z3_Peak_Memory"] = peak_mem
 
         results.append(puzzle_results)
 
@@ -155,7 +217,10 @@ def run_benchmark_dataset():
 def run_benchmark_generated_single_solution():
     """
     This benchmark test uses our unique generated sudoku puzzles to test the solvers time taken and memory used.
-    Note: We do not use their coverage (solved or not) as a metric as this generator is biased to backtracking.  
+
+    Note: I will not use their coverage (solved or not) as a metric as this generator is biased to backtracking. 
+    It will be purely to compare how clue density affects the time taken to reach a single solution.  
+
     2nd Note: Generating puzzles can take quite a long time with the generator used in this case as we always verify if the puzzle is unique and need to recursively solve it at each stage. 
     That is why I have saved the generated puzzles and using a csv file to save them, to avoid the overhead of generating medium-hard puzzles.
     """
@@ -164,7 +229,7 @@ def run_benchmark_generated_single_solution():
 
     print(f"Using my unique generated puzzles to test solvers:")
 
-    filename = "my_test_puzzles.csv"
+    filename = "unique_test_puzzles.csv"
 
     current_folder = os.path.dirname(os.path.abspath(__file__))
     target_csv_path = os.path.join(
@@ -178,7 +243,7 @@ def run_benchmark_generated_single_solution():
             f"Could not find the dataset at {target_csv_path}.\n Skipping this benchmark test.")
         return None
 
-    for i in range(len(df)-1):
+    for i in range(len(df)):
         row = df.iloc[i]
         puzzle_str = str(row['quizzes'])
         puzzle_grid = np.array([int(char)
@@ -187,45 +252,22 @@ def run_benchmark_generated_single_solution():
         puzzle_results = {"Puzzle_ID": str(row['Puzzle_ID'])}
 
         # --- TEST BACKTRACKING ---
-        board_bt = SudokuBoard(copy.deepcopy(puzzle_grid))
-        csp_bt = board_to_CSP(board_bt)
-        tracemalloc.start()
-        start_bt = time.perf_counter()
-        bt_solved = backtracking(csp_bt)
-        bt_time = time.perf_counter() - start_bt
-        current_mem, peak_mem = tracemalloc.get_traced_memory()
-        tracemalloc.stop()
+        bt_time, bt_solved, peak_mem = use_backtracking(puzzle_grid)
         puzzle_results["Backtracking_Time"] = bt_time
         puzzle_results["Backtracking_Solved"] = bt_solved
-        puzzle_results["Backtracking_Peak_Memory"] = peak_mem / (1024 * 1024)
+        puzzle_results["Backtracking_Peak_Memory"] = peak_mem
 
         # --- TEST AC-3 ---
-        board_ac3 = SudokuBoard(copy.deepcopy(puzzle_grid))
-        csp_ac3 = board_to_CSP(board_ac3)
-        tracemalloc.start()
-        start_ac3 = time.perf_counter()
-        ac3(csp_ac3)
-        ac3_time = time.perf_counter() - start_ac3
-        current_mem, peak_mem = tracemalloc.get_traced_memory()
-        tracemalloc.stop()
-        update_board_from_csp(board_ac3, csp_ac3)
-        ac3_solved = np.count_nonzero(board_ac3.grid) == 81
+        ac3_time, ac3_solved, peak_mem = use_ac3(puzzle_grid)
         puzzle_results["AC3_Time"] = ac3_time
         puzzle_results["AC3_Solved"] = ac3_solved
-        puzzle_results["AC3_Peak_Memory"] = peak_mem / (1024 * 1024)
+        puzzle_results["AC3_Peak_Memory"] = peak_mem
 
         # --- TEST Z3 ---
-        board_z3 = puzzle_grid.copy()
-        tracemalloc.start()
-        start_z3 = time.perf_counter()
-        result_z3_board = solve_sudoku_with_z3(board_z3)
-        z3_time = time.perf_counter() - start_z3
-        current_mem, peak_mem = tracemalloc.get_traced_memory()
-        tracemalloc.stop()
-        z3_solved = np.count_nonzero(result_z3_board) == 81
+        z3_time, z3_solved, peak_mem = use_z3(puzzle_grid)
         puzzle_results["Z3_Time"] = z3_time
         puzzle_results["Z3_Solved"] = z3_solved
-        puzzle_results["Z3_Peak_Memory"] = peak_mem / (1024 * 1024)
+        puzzle_results["Z3_Peak_Memory"] = peak_mem
 
         results.append(puzzle_results)
 
@@ -238,11 +280,70 @@ def run_benchmark_generated_single_solution():
     print(f"Benchmarking complete! Results saved to {csv_file}")
 
 
-def run_benchmark4():
-    pass
+def run_benchmark_generated_first_valid_solution():
+    """
+    This benchmark test uses our valid randomly generated sudoku puzzles to test the solvers coverage, time taken and memory used.
+    Generating puzzles this way is very quick and now we are able to test for the solvers coverage and see at which clue density they struggle. 
+    """
+
+    results = []
+
+    print(f"Using my valid random generated puzzles to test solvers:")
+
+    filename = "coverage_test_puzzles.csv"
+
+    current_folder = os.path.dirname(os.path.abspath(__file__))
+    target_csv_path = os.path.join(
+        current_folder, "..", "documents", "datasets", filename)
+    target_csv_path = os.path.abspath(target_csv_path)
+
+    try:
+        df = pd.read_csv(target_csv_path, dtype=str)
+    except FileNotFoundError:
+        print(
+            f"Could not find the dataset at {target_csv_path}.\n Skipping this benchmark test.")
+        return None
+
+    for i in range(len(df)):
+        row = df.iloc[i]
+        puzzle_str = str(row['quizzes'])
+        puzzle_grid = np.array([int(char)
+                               for char in puzzle_str]).reshape((9, 9))
+
+        puzzle_results = {"Puzzle_ID": str(row['Puzzle_ID'])}
+
+        # --- TEST BACKTRACKING ---
+        bt_time, bt_solved, peak_mem = use_backtracking(puzzle_grid)
+        puzzle_results["Backtracking_Time"] = bt_time
+        puzzle_results["Backtracking_Solved"] = bt_solved
+        puzzle_results["Backtracking_Peak_Memory"] = peak_mem
+
+        # --- TEST AC-3 ---
+        ac3_time, ac3_solved, peak_mem = use_ac3(puzzle_grid)
+        puzzle_results["AC3_Time"] = ac3_time
+        puzzle_results["AC3_Solved"] = ac3_solved
+        puzzle_results["AC3_Peak_Memory"] = peak_mem
+
+        # --- TEST Z3 ---
+        z3_time, z3_solved, peak_mem = use_z3(puzzle_grid)
+        puzzle_results["Z3_Time"] = z3_time
+        puzzle_results["Z3_Solved"] = z3_solved
+        puzzle_results["Z3_Peak_Memory"] = peak_mem
+
+        results.append(puzzle_results)
+
+    csv_file = f"benchmark_results_random_generated.csv"
+    with open(csv_file, mode='w', newline='') as file:
+        writer = csv.DictWriter(file, fieldnames=results[0].keys())
+        writer.writeheader()
+        writer.writerows(results)
+
+    print(f"Benchmarking complete! Results saved to {csv_file}")
 
 
 if __name__ == "__main__":
-    pre_generate_puzzle_test_set()
+    pre_generate_unique_puzzle_test_set()
+    pre_generate_random_puzzle_test_set()
     run_benchmark_dataset()
     run_benchmark_generated_single_solution()
+    run_benchmark_generated_first_valid_solution()
