@@ -9,22 +9,26 @@ from core.sudoku_board import SudokuBoard
 
 def board_to_CSP(sudoku_board: SudokuBoard):
     """
-    Translates a SudokuBoard Object into a CSP instance. 
+    Translates a SudokuBoard Object into a CSP instance handling any "perfect square" N x N sudoku puzzle (4x4, 9x9, 16x16, ...).
 
     Args:
         sudoku_board (SudokuBoard): the sudoku grid data
     """
 
-    # Every cell coordinate in a sudoku grid (0,0) to (8,8)
-    variables = [(r, c) for r in range(9) for c in range(9)]
+    size = len(sudoku_board.get_grid())
 
-    # If the cell is empty (0), the domain is [1-9], if pre-filled then a list containing only that specific value
+    box_size = int(size ** 0.5)
+
+    # Every cell coordinate in a sudoku grid (0,0) to (size, size)
+    variables = [(r, c) for r in range(size) for c in range(size)]
+
+    # If the cell is empty (0), the domain is [1 to size], if pre-filled then a list containing only that specific value
     domains = {}
-    for r in range(9):
-        for c in range(9):
+    for r in range(size):
+        for c in range(size):
             val = sudoku_board.get_value(r, c)
             if val == 0:
-                domains[(r, c)] = list(range(1, 10))
+                domains[(r, c)] = list(range(1, size + 1))
             else:
                 domains[(r, c)] = [val]
 
@@ -33,17 +37,17 @@ def board_to_CSP(sudoku_board: SudokuBoard):
     neighbours = {v: set() for v in variables}
     for r, c in variables:
         # This is for the Row and Column neighbours in a sudoku puzzle
-        for i in range(9):
+        for i in range(size):
             if i != c:
                 neighbours[(r, c)].add((r, i))
             if i != r:
                 neighbours[(r, c)].add((i, c))
 
-        # This is for the 3x3 Box neighbours
-        box_row = (r // 3) * 3
-        box_col = (c // 3) * 3
-        for i in range(box_row, box_row + 3):
-            for j in range(box_col, box_col + 3):
+        # This is for the inner box neighbours (3x3 for example in Classic 9x9 Sudoku)
+        box_row = (r // box_size) * box_size
+        box_col = (c // box_size) * box_size
+        for i in range(box_row, box_row + box_size):
+            for j in range(box_col, box_col + box_size):
                 if (i, j) != (r, c):
                     neighbours[(r, c)].add((i, j))
 
