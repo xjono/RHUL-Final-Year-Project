@@ -4,6 +4,12 @@
 
 
 ---
+26/03/2026
+
+Today I had my final official supervisor meeting. All the final deliverables were addressed, and I have planned out the exact actions needed to finish them. This week will consist of executing those actions and analysing the data I am collecting for my report. I will be focusing on comparing my solvers both theoretically and practically with my test rig, ensuring I highlight their specific pros and cons. I am also planning to use my 5 day extension to add an extra week to my coding development phase. After that, continue with the code freeze as planned to focus writing the report. Finally, support for dynamic sudoku sizes has been added, allowing me to experiment with 4x4 or 16x16 puzzles to observe how my solvers handle scaled puzzles.
+
+
+---
 23/03/2026
 
 This week marks the last week before my coding freeze. The test-rig is still in development. My supervisor approved the testing strategy and provided some feedback via email. My priority is to keep working on my test rig and address these comments to then show my results during Thursday's final meeting. The deadline is getting closer and I am aiming to continue with a constant steady workflow as now I have also almost finished my other coursework projects.
