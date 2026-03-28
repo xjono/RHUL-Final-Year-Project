@@ -73,7 +73,7 @@ def pre_generate_random_puzzle_test_set(filename="coverage_test_puzzles.csv"):
 
     with open(filename, mode='w', newline='') as file:
         writer = csv.writer(file)
-        writer.writerow(["Puzzle_ID", "target_clues", "clues", "quizzes"])
+        writer.writerow(["Puzzle_ID", "target_clues", "quizzes"])
         puzzle_count = 0
 
         for target in target_clue_ranges:
@@ -461,10 +461,10 @@ def run_benchmark_generated_16x16_first_solution():
 
 
 if __name__ == "__main__":
-    pre_generate_unique_puzzle_test_set()
+    # pre_generate_unique_puzzle_test_set()
     pre_generate_random_puzzle_test_set()
-    run_benchmark_dataset()
-    run_benchmark_generated_single_solution()
-    run_benchmark_generated_first_valid_solution()
-    pre_generate_16x16_test_set()
-    run_benchmark_generated_16x16_first_solution()
+    # run_benchmark_dataset()
+    # run_benchmark_generated_single_solution()
+    # run_benchmark_generated_first_valid_solution()
+    # pre_generate_16x16_test_set()
+    # run_benchmark_generated_16x16_first_solution()
