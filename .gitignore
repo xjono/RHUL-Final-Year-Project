@@ -19,6 +19,9 @@ __pycache__/
 ### Sudoku puzzle dataset ###
 1_million_sudoku_puzzles.csv
 
+### Sudoku analyze_results.py plots ###
+*.png
+
 ### Virtual Environment ###
 myenv/
 
