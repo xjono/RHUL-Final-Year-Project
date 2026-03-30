@@ -4,6 +4,16 @@
 
 
 ---
+30/03/2026
+
+After a long weekend, I have successfully pushed my analysis script and finished generating the plots for my results. It was initially very challenging to get started with the data visualization, as I was not too familiar with matplotlib and seaborn. However, I now fully understand why these packages are the industry standard for presenting data with professional, high-resolution graphs. Using pandas alongside them really helped me grasp the concepts of data manipulation and made this possible.
+
+This weekend was quite stressful having crunched my data analysis towards the end of my project but was also influenced by an unprecedented hardware failure. Embarassingly enough, my laptop charger failed unexpectedly. I quickly mitigated this by ordering a replacement, and during the downtime, I used a friend's and campus computers to follow tutorials and read documentation on how to properly code and graph my data so I wouldn't loose momentum.
+
+I am now approaching the start of the code freeze next week, so I am slowing down on adding any large features to the GUI. I have a few small usability tweaks left to make, and then my focus will shift to reviewing my code and writing/refining my final reports.
+
+
+---
 26/03/2026
 
 Today I had my final official supervisor meeting. All the final deliverables were addressed, and I have planned out the exact actions needed to finish them. This week will consist of executing those actions and analysing the data I am collecting for my report. I will be focusing on comparing my solvers both theoretically and practically with my test rig, ensuring I highlight their specific pros and cons. I am also planning to use my 5 day extension to add an extra week to my coding development phase. After that, continue with the code freeze as planned to focus writing the report. Finally, support for dynamic sudoku sizes has been added, allowing me to experiment with 4x4 or 16x16 puzzles to observe how my solvers handle scaled puzzles.
