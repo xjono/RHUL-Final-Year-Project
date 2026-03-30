@@ -123,6 +123,15 @@ def use_backtracking(puzzle_grid, timeout=120):
     """
     Function that calls my backtracking solver on a sudoku puzzle.
     This will track the time taken, if the puzzle is solved and the peak in memory used.
+
+    Args:
+        puzzle_grid (np.ndarray): unsolved sudoku puzzle
+        timeout (int): 2 minute limit for the solver
+
+    Returns:
+        bt_time (seconds): time to solve the puzzle
+        bt_solved (bool): if the solver worked or not
+        peak_mem (MB): peak memory usage
     """
     board_bt = SudokuBoard(copy.deepcopy(puzzle_grid))
     csp_bt = board_to_CSP(board_bt)
@@ -146,6 +155,15 @@ def use_ac3(puzzle_grid, timeout=120):
     """
     Function that calls my ac3 solver on a sudoku puzzle.
     This will track the time taken, if the puzzle is solved and the peak in memory used.
+
+    Args:
+        puzzle_grid (np.ndarray): unsolved sudoku puzzle
+        timeout (int): 2 minute limit for the solver
+
+    Returns:
+        ac3_time (seconds): time to solve the puzzle
+        ac3_solved (bool): if the solver worked or not
+        peak_mem (MB): peak memory usage
     """
     board_ac3 = SudokuBoard(copy.deepcopy(puzzle_grid))
     csp_ac3 = board_to_CSP(board_ac3)
@@ -172,6 +190,15 @@ def use_z3(puzzle_grid, timeout=120):
     """
     Function that calls my z3 solver on a sudoku puzzle.
     This will track the time taken, if the puzzle is solved and the peak in memory used.
+
+    Args:
+        puzzle_grid (np.ndarray): unsolved sudoku puzzle
+        timeout (int): 2 minute limit for the solver
+
+    Returns:
+        z3_time (seconds): time to solve the puzzle
+        z3_solved (bool): if the solver worked or not
+        peak_mem (MB): peak memory usage
     """
     board_z3 = puzzle_grid.copy()
     tracemalloc.start()
@@ -461,10 +488,10 @@ def run_benchmark_generated_16x16_first_solution():
 
 
 if __name__ == "__main__":
-    # pre_generate_unique_puzzle_test_set()
+    pre_generate_unique_puzzle_test_set()
     pre_generate_random_puzzle_test_set()
-    # run_benchmark_dataset()
-    # run_benchmark_generated_single_solution()
-    # run_benchmark_generated_first_valid_solution()
-    # pre_generate_16x16_test_set()
-    # run_benchmark_generated_16x16_first_solution()
+    run_benchmark_dataset()
+    run_benchmark_generated_single_solution()
+    run_benchmark_generated_first_valid_solution()
+    pre_generate_16x16_test_set()
+    run_benchmark_generated_16x16_first_solution()

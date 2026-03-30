@@ -16,8 +16,11 @@ import seaborn as sns
 import numpy as np
 
 
+# when running the script the benchmark results should be in its same folder
+# (for example both the script and the results in the product folder)
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
+# dictionary mapping keys to the csv filenames
 FILES = {
     "dataset":   "benchmark_results_dataset.csv",
     "random":    "benchmark_results_random_generated.csv",
@@ -37,6 +40,13 @@ plt.rcParams.update({"font.size": 11})
 
 
 def load(key):
+    """
+    Load function to get chosen results file.
+
+    Args:
+        key (str): uses a dictionary that maps a key to a filename
+    """
+
     path = os.path.join(SCRIPT_DIR, FILES[key])
     try:
         return pd.read_csv(path)
@@ -46,6 +56,14 @@ def load(key):
 
 
 def save(fig, name):
+    """
+    Save function to store current plot.
+
+    Args:
+        fig (plot): the current plot being saved
+        name (str): name of the plot
+    """
+
     out = os.path.join(SCRIPT_DIR, name)
     fig.savefig(out, dpi=300, bbox_inches="tight")
     print(f"  Saved: {name}")
@@ -53,6 +71,13 @@ def save(fig, name):
 
 
 def plot_baseline(df):
+    """
+    First plotting function. Uses the baseline results csv file to print useful logs and plot the data gathered. 
+
+    Args:
+        df (pd.DataFrame): benchmark data in use.
+    """
+
     print("\n[1] Baseline performance (dataset)...")
 
     print("  Coverage:")
@@ -99,6 +124,16 @@ def plot_baseline(df):
 
 
 def plot_coverage(df, title, filename, note=None):
+    """
+    Plotting function to create bar chart for solvers coverage (amount of puzzles solved successfully)
+
+    Args:
+        df (pd.DataFrame): benchmark data in use.
+        title (str): title for the plot
+        filename (str): csv file name
+        note (str): optional additional note
+    """
+
     print(f"\n[2] Coverage chart — {title}...")
 
     totals, solved_counts = [], []
@@ -144,6 +179,13 @@ def plot_coverage(df, title, filename, note=None):
 
 
 def plot_clue_density(df):
+    """
+    Plotting function that looks at how the solvers adapt to the puzzles clue density.
+
+    Args:
+        df (pd.DataFrame): benchmark data in use.
+    """
+
     print("\n[3] Time vs clue density (random)...")
 
     clue_start = 45
@@ -210,6 +252,13 @@ def plot_clue_density(df):
 
 
 def plot_unique(df):
+    """
+    Plotting function specifically for the unique sudoku puzzles.
+    Note: using log-scale to make boxes visible from backtracking outliers, still allows us to see the general trend.
+
+    Args:
+        df (pd.DataFrame): benchmark data in use.
+    """
     print("\n[4] Unique puzzles — time and memory...")
 
     print("  Time (s):")
@@ -253,6 +302,12 @@ def plot_unique(df):
 
 
 def plot_16x16(df):
+    """
+    Plotting function to display how the solvers react to the 16x16 puzzles.
+
+    Args:
+        df (pd.DataFrame): benchmark data in use.
+    """
     print("\n[5] 16x16 puzzles...")
 
     # Replace "timeout" strings in Solved cols with boolean
@@ -335,6 +390,7 @@ if __name__ == "__main__":
     df_uniq = load("unique")
     df_16 = load("sixteen")
 
+    # if any of the results data is missing, this will not interrupt the script.
     if df_base is not None:
         plot_baseline(df_base)
     if df_rand is not None:

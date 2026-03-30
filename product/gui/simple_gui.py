@@ -311,7 +311,6 @@ class SudokuWindow(QMainWindow):
     def run_solver(self):
         """
         This function is responsible to run the chosen solver using the data from the gui.
-        note: will need to change this to use a "solver selection menu" so that it does not default to one solver all the time.
         """
 
         gui_data = self.board.get_puzzle_data()
@@ -419,7 +418,8 @@ class SudokuWindow(QMainWindow):
         """
 
         self.board.clear_board
-        new_grid_data, dataset = get_kaggle_sudoku_puzzle()
+        new_grid_data, dataset = get_kaggle_sudoku_puzzle(
+            filename="sudoku_puzzles_test.csv")
 
         if dataset:
             if new_grid_data is not None:
