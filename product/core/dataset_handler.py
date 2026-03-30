@@ -9,7 +9,7 @@ import random
 import os
 
 
-def get_kaggle_sudoku_puzzle(filename="sudoku_puzzles_test.csv"):
+def get_kaggle_sudoku_puzzle(filename):
     """
     Reads the Kaggle Sudoku CSV file and picks a random puzzle to return for the GUI to display.
     """

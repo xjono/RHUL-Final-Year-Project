@@ -1,0 +1,6 @@
+[run]
+omit =
+    run_gui.py
+    test_rig.py
+    analyze_results.py
+    tests/*

@@ -8,20 +8,25 @@ import numpy as np
 
 class SudokuBoard:
     """
-    This is the base class for the Sudoku puzzle.
+    This is the base class for the Sudoku puzzle (it accepts any Perfect Square Sudoku puzzle so 4x4, 9x9, 16x16 etc..)
     """
 
-    def __init__(self, inital_grid: np.ndarray = None):
+    def __init__(self, inital_grid: np.ndarray = None, size: int = 9):
         """
         Initialises the Sudoku board using numpy.
 
         Args:
             inital_grid (numpy.ndarray): base 9x9 sudoku grid
+            size (int): The size of the board (default is 9). 
         """
         if inital_grid is not None:
             self.grid = np.array(inital_grid, dtype=int)
+            self.size = len(self.grid)
         else:
-            self.grid = np.zeros((9, 9), dtype=int)
+            self.size = size
+            self.grid = np.zeros((self.size, self.size), dtype=int)
+
+        self.box_size = int(self.size ** 0.5)
 
     def is_valid_move(self, row, col, chosen_num):
         """
@@ -43,11 +48,12 @@ class SudokuBoard:
         if chosen_num in self.grid[:, col]:
             return False
 
-        # checks the inner 3x3 box if the chosen_num already exists
-        box_row = (row // 3) * 3
-        box_col = (col // 3) * 3
+        # checks the inner box (3x3 for example in Classic 9x9 Sudoku) to see if chosen_num is already present
+        box_row = (row // self.box_size) * self.box_size
+        box_col = (col // self.box_size) * self.box_size
 
-        inner_box = self.grid[box_row: box_row + 3, box_col: box_col + 3]
+        inner_box = self.grid[box_row: box_row +
+                              self.box_size, box_col: box_col + self.box_size]
 
         if chosen_num in inner_box:
             return False
