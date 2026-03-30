@@ -1,5 +1,5 @@
 """
-Testing the Arc Consistency #3 algorithm.
+Testing my Backtracking with recursion algorithm.
 """
 
 import numpy as np
