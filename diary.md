@@ -4,6 +4,12 @@
 
 
 ---
+31/03/2026
+
+Having worked on testing the scaled version of sudoku on my test rig I knew it was going to be straightforward to implement in the GUI. It took a couple of tries with fixing and adjusting the GUI and functions but overall this feature is now complete. The 16x16 puzzle is now usable in the GUI and the user can generate puzzles and try solve them with my solvers. A concern is as the puzzle has a much larger domain my solvers will take a considerably more time to solve it. This will be a comment I will need to make in my project video and I will simply demo an "easier" instance to prove its functionality. I am slowly working my way through the last small coding changes needed and have been prioritising my report work.
+
+
+---
 30/03/2026
 
 After a long weekend, I have successfully pushed my analysis script and finished generating the plots for my results. It was initially very challenging to get started with the data visualization, as I was not too familiar with matplotlib and seaborn. However, I now fully understand why these packages are the industry standard for presenting data with professional, high-resolution graphs. Using pandas alongside them really helped me grasp the concepts of data manipulation and made this possible.
