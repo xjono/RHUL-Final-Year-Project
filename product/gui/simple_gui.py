@@ -21,7 +21,6 @@ from generate_puzzle.sudoku_generator_single_solution import generate_puzzle
 from generate_puzzle.sudoku_generator_random import SudokuMutator
 from core.dataset_handler import get_kaggle_sudoku_puzzle
 
-font = QFont("Inter", 18, QFont.Weight.Bold)
 button_font = QFont("Inter", 14, QFont.Weight.Bold)
 
 
@@ -33,23 +32,30 @@ class SudokuCell(QLineEdit):
         QLineEdit: Inherits the properties of the Pyside6.QTWidgets.QLineEdit
     """
 
-    def __init__(self, row, col):
+    def __init__(self, row, col, size=9):
         """
         Initialise the SudokuCell object.
 
         Args:
             row (int): the row the cell is placed
             col (int): the column the cell is placed
+            size (int): the size of the sudoku puzzle, default=9
         """
 
         super().__init__()
         self.row = row
         self.col = col
-        self.setFixedSize(QSize(40, 40))
+        self.size = size
+        self.box_size = int(size ** 0.5)
+        cell_dim = 40 if size == 9 else 28
+        self.setFixedSize(QSize(cell_dim, cell_dim))
         self.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.setMaxLength(1)
-        self.setFont(font)
-        self.setValidator(QIntValidator(1, 9))
+        self.setMaxLength(2 if size == 16 else 1)
+        self.setValidator(QIntValidator(1, size))
+
+        dynamic_font = QFont("Inter", 18 if size ==
+                             9 else 12, QFont.Weight.Bold)
+        self.setFont(dynamic_font)
 
         self.setStyleSheet(self.get_cell_style())
 
@@ -58,19 +64,18 @@ class SudokuCell(QLineEdit):
         Helper function to set the style for each cell.
         """
 
-        border_top = "2px solid #D0D0D0"
-        border_right = "2px solid #D0D0D0"
-        border_bottom = "2px solid #D0D0D0"
-        border_left = "2px solid #D0D0D0"
+        border_top = border_right = border_bottom = border_left = "2px solid #D0D0D0"
 
-        if self.col in (2, 5):  # thickens the border of the cells to mark the puzzle clearly
+        # thickens the border of the cells to mark the puzzle clearly
+        if (self.col + 1) % self.box_size == 0 and self.col < self.size - 1:
             border_right = "3px solid #333333"
 
-        if self.row in (2, 5):  # thickens the border of the cells to mark the puzzle clearly
+         # thickens the border of the cells to mark the puzzle clearly
+        if (self.row + 1) % self.box_size == 0 and self.row < self.size - 1:
             border_bottom = "3px solid #333333"
 
-        block_row = self.row // 3
-        block_col = self.col // 3
+        block_row = self.row // self.box_size
+        block_col = self.col // self.box_size
 
         if (block_row + block_col) % 2 == 0:  # puts a slight shade on the 3x3 blocks in the puzzle
             background_color = "#FFFFD2"
@@ -103,12 +108,16 @@ class SudokuBoardWidget(QWidget):
         QWidget: Inherits the properties of the Pyside6.QTWidgets.QWidget
     """
 
-    def __init__(self):
+    def __init__(self, size=9):
         """
         Initialise the SudokuBoardWidget object.
+
+        Args:
+            size (int): the size of the sudoku board
         """
 
         super().__init__()
+        self.size = size
         self.cells = {}
         self.init_board_layout()
 
@@ -121,9 +130,9 @@ class SudokuBoardWidget(QWidget):
         grid_layout.setSpacing(0)
         grid_layout.setContentsMargins(0, 0, 0, 0,)
 
-        for row in range(9):
-            for col in range(9):
-                cell = SudokuCell(row, col)
+        for row in range(self.size):
+            for col in range(self.size):
+                cell = SudokuCell(row, col, self.size)
                 grid_layout.addWidget(cell, row, col)
                 # store the references to the cells (later needed to add solutions/let solvers work)
                 self.cells[(row, col)] = cell
@@ -146,8 +155,8 @@ class SudokuBoardWidget(QWidget):
             board_data (numpy.ndarray): a sudoku puzzle preset
         """
 
-        for row in range(9):
-            for col in range(9):
+        for row in range(self.size):
+            for col in range(self.size):
                 value = board_data[row][col]
                 if value != 0:  # with this condition it will only display the already existing numbers
                     self.cells[(row, col)].setText(str(value))
@@ -159,10 +168,8 @@ class SudokuBoardWidget(QWidget):
         This function is responsible to get all the values from the current board shown in the GUI to use in the backend.
         """
 
-        board_data = []  # creates an all zero empty grid
-        for i in range(9):
-            row = [0, 0, 0, 0, 0, 0, 0, 0, 0]
-            board_data.append(row)
+        # creates an all zero empty grid
+        board_data = [[0 for i in range(self.size)] for j in range(self.size)]
 
         for (row, col), cell in self.cells.items():
             if cell.text().isdigit():
@@ -186,7 +193,7 @@ class SudokuWindow(QMainWindow):
 
         super().__init__()
         self.setWindowTitle("Sudoku GUI")
-        self.setMinimumSize(QSize(500, 500))
+        self.setMinimumSize(QSize(600, 600))
 
         self.board = SudokuBoardWidget()
 
@@ -203,6 +210,11 @@ class SudokuWindow(QMainWindow):
         data_button_layout = QHBoxLayout(data_container)
         data_button_layout.setContentsMargins(0, 0, 0, 0)
         data_button_layout.setSpacing(15)
+
+        self.size_options = QComboBox()
+        self.size_options.addItems(["9x9 Puzzle", "16x16 Puzzle"])
+        self.size_options.setFixedSize(150, 45)
+        self.size_options.currentTextChanged.connect(self.change_grid_size)
 
         self.solver_options = QComboBox()
         self.solver_options.addItems(["Backtracking", "AC3", "Z3"])
@@ -265,6 +277,7 @@ class SudokuWindow(QMainWindow):
             }
         """)
 
+        button_layout.addWidget(self.size_options)
         button_layout.addWidget(self.solver_options)
         button_layout.addWidget(self.solve_button)
         button_layout.addWidget(self.clear_button)
@@ -308,6 +321,30 @@ class SudokuWindow(QMainWindow):
 
         self.setCentralWidget(container)
 
+    def change_grid_size(self, text):
+        """
+        This function will change the GUI's display depending on which puzzle configuration is chosen.
+
+        Args:
+            text (str): contents of size_option combo box
+        """
+
+        new_size = 16 if "16x16" in text else 9
+
+        self.left_layout.removeWidget(self.board)
+        self.board.deleteLater()
+
+        self.board = SudokuBoardWidget(size=new_size)
+
+        self.left_layout.insertWidget(
+            0, self.board, alignment=Qt.AlignmentFlag.AlignCenter)
+
+        self.clear_button.clicked.disconnect()
+        self.clear_button.clicked.connect(self.board.clear_board)
+        self.clear_button.clicked.connect(self.reset_metrics)
+
+        self.reset_metrics()
+
     def run_solver(self):
         """
         This function is responsible to run the chosen solver using the data from the gui.
@@ -315,21 +352,23 @@ class SudokuWindow(QMainWindow):
 
         gui_data = self.board.get_puzzle_data()
         backend_board = BackendSudokuBoard(gui_data)
+        validator = SudokuValidator()
 
-        if not SudokuValidator.is_valid(SudokuValidator, backend_board.get_grid()):
+        if not validator.is_valid(backend_board.get_grid()):
             self.puzzle_status.setText("Board status: Cannot solve")
             QMessageBox.warning(
                 self, "ERROR", "This puzzle cannot be solved! There is an already existing duplicate")
             return
 
         selected_solver = self.solver_options.currentText()
+        size = self.board.size
 
         if selected_solver == "Backtracking":
             self._solve_backtracking_csp(backend_board)
         elif selected_solver == "AC3":
             self._solve_ac3(backend_board)
         elif selected_solver == "Z3":
-            self._solve_z3(gui_data)
+            self._solve_z3(gui_data, size)
 
     def reset_metrics(self):
         """
@@ -381,6 +420,7 @@ class SudokuWindow(QMainWindow):
         start_time = time.perf_counter()
         csp_instance = board_to_CSP(board)
         current_count = np.count_nonzero(board.grid)
+        total_cells = self.board.size * self.board.size
 
         if ac3(csp_instance):
             end_time = time.perf_counter()
@@ -396,7 +436,7 @@ class SudokuWindow(QMainWindow):
             self.cells_solved_num.setText(
                 f"Cells solved: {newly_solved}")
 
-            if tot_count == 81:
+            if tot_count == total_cells:
                 self.puzzle_status.setText("Board status: Solved!")
                 QMessageBox.information(
                     self, "Success", f"AC-3 fully solved the puzzle.")
@@ -417,11 +457,18 @@ class SudokuWindow(QMainWindow):
         Helper function mapped to Generate Button to fill the gui's board.
         """
 
-        self.board.clear_board
+        self.board.clear_board()
+        size = self.board.size
+        if size == 16:
+            mutator = SudokuMutator(size)
+            new_grid_data = mutator.generate_new_puzzle(target_clues=180)
+            self.board.display_puzzle(new_grid_data.tolist())
+            return
+
         new_grid_data, dataset = get_kaggle_sudoku_puzzle(
             filename="sudoku_puzzles_test.csv")
 
-        if dataset:
+        if dataset and size == 9:
             if new_grid_data is not None:
                 self.board.grid = new_grid_data
                 self.board.display_puzzle(new_grid_data.tolist())
@@ -430,7 +477,7 @@ class SudokuWindow(QMainWindow):
                     self, "Error", "Could not load puzzle from dataset.")
         else:
             # new "unbiased" random puzzle generator
-            mutator = SudokuMutator()
+            mutator = SudokuMutator(size)
             new_grid_data = mutator.generate_new_puzzle(target_clues=45)
             self.board.display_puzzle(new_grid_data.tolist())
 
@@ -439,10 +486,11 @@ class SudokuWindow(QMainWindow):
             # self.board.grid = new_grid_data
             # self.board.display_puzzle(new_grid_data.tolist())
 
-    def _solve_z3(self, board_data):
+    def _solve_z3(self, board_data, size):
         """
         Solver function for the GUI using Z3.
         """
+        total_cells = self.board.size * self.board.size
         start_time = time.perf_counter()
 
         solved_board = solve_sudoku_with_z3(board_data)
@@ -458,7 +506,7 @@ class SudokuWindow(QMainWindow):
             self.puzzle_status.setText("Board status: Solved!")
             self.time_label.setText(f"Time: {elapsed_time:.4f}s")
             self.cells_solved_num.setText(
-                f"Cells solved: {81 - starting_clues}")
+                f"Cells solved: {total_cells - starting_clues}")
         else:
             self.puzzle_status.setText("Board status: Cannot solve")
             QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
