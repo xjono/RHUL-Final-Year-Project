@@ -5,8 +5,9 @@ GUI component for my Final year Project.
 
 import numpy as np
 import time
+import os
 from PySide6.QtWidgets import (
-    QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton, QHBoxLayout, QMessageBox, QComboBox, QVBoxLayout
+    QMainWindow, QLabel, QWidget, QGridLayout, QLineEdit, QPushButton, QHBoxLayout, QMessageBox, QComboBox, QVBoxLayout, QFileDialog
 )
 from PySide6.QtGui import QFont, QIntValidator
 from PySide6.QtCore import Qt, QSize
@@ -22,6 +23,54 @@ from generate_puzzle.sudoku_generator_random import SudokuMutator
 from core.dataset_handler import get_kaggle_sudoku_puzzle
 
 button_font = QFont("Inter", 14, QFont.Weight.Bold)
+
+blue_button_theme = """
+            QPushButton {
+                background-color: #4169E1; 
+                color: white; 
+                border-radius: 8px; 
+                border: none;
+                padding: 10px 20px;
+            }
+            QPushButton:hover {
+                background-color: #214CCE;
+            }
+            QPushButton:pressed {
+                background-color: #1E46BD;
+            }
+        """
+
+red_button_theme = """
+            QPushButton {
+                background-color: #FF2E2E; 
+                color: white; 
+                border-radius: 8px; 
+                border: none;
+                padding: 10px 20px;
+            }
+            QPushButton:hover {
+                background-color: #FF0000;
+            }
+            QPushButton:pressed {
+                background-color: #A30000;
+            }
+        """
+
+green_button_theme = """
+            QPushButton {
+                background-color: #4CAF50; 
+                color: white; 
+                border-radius: 8px; 
+                border: none;
+                padding: 10px 20px;
+            }
+            QPushButton:hover {
+                background-color: #45A049;
+            }
+            QPushButton:pressed {
+                background-color: #3E8E41;
+            }
+        """
 
 
 class SudokuCell(QLineEdit):
@@ -223,59 +272,27 @@ class SudokuWindow(QMainWindow):
         self.solve_button = QPushButton("Solve")
         self.solve_button.setFont(button_font)
         self.solve_button.setFixedSize(150, 45)
-        self.solve_button.setStyleSheet("""
-            QPushButton {
-                background-color: #4CAF50; 
-                color: white; 
-                border-radius: 8px; 
-                border: none;
-                padding: 10px 20px;
-            }
-            QPushButton:hover {
-                background-color: #45A049;
-            }
-            QPushButton:pressed {
-                background-color: #3E8E41;
-            }
-        """)
+        self.solve_button.setStyleSheet(green_button_theme)
 
         self.clear_button = QPushButton("Clear")
         self.clear_button.setFont(button_font)
         self.clear_button.setFixedSize(150, 45)
-        self.clear_button.setStyleSheet("""
-            QPushButton {
-                background-color: #FF2E2E; 
-                color: white; 
-                border-radius: 8px; 
-                border: none;
-                padding: 10px 20px;
-            }
-            QPushButton:hover {
-                background-color: #FF0000;
-            }
-            QPushButton:pressed {
-                background-color: #A30000;
-            }
-        """)
+        self.clear_button.setStyleSheet(red_button_theme)
 
         self.generate_button = QPushButton("Generate")
         self.generate_button.setFont(button_font)
         self.generate_button.setFixedSize(150, 45)
-        self.generate_button.setStyleSheet("""
-            QPushButton {
-                background-color: #4169E1; 
-                color: white; 
-                border-radius: 8px; 
-                border: none;
-                padding: 10px 20px;
-            }
-            QPushButton:hover {
-                background-color: #214CCE;
-            }
-            QPushButton:pressed {
-                background-color: #1E46BD;
-            }
-        """)
+        self.generate_button.setStyleSheet(blue_button_theme)
+
+        self.save_button = QPushButton("Save")
+        self.save_button.setFont(button_font)
+        self.save_button.setFixedSize(150, 45)
+        self.save_button.setStyleSheet(blue_button_theme)
+
+        self.load_button = QPushButton("Load")
+        self.load_button.setFont(button_font)
+        self.load_button.setFixedSize(150, 45)
+        self.load_button.setStyleSheet(blue_button_theme)
 
         button_layout.addWidget(self.size_options)
         button_layout.addWidget(self.solver_options)
@@ -283,11 +300,21 @@ class SudokuWindow(QMainWindow):
         button_layout.addWidget(self.clear_button)
         button_layout.addWidget(self.generate_button)
 
+        save_and_load_container = QWidget()
+        save_and_load_layout = QHBoxLayout(save_and_load_container)
+        save_and_load_layout.setContentsMargins(0, 0, 0, 0)
+        save_and_load_layout.setSpacing(15)
+        save_and_load_layout.addStretch()
+        save_and_load_layout.addWidget(self.save_button)
+        save_and_load_layout.addWidget(self.load_button)
+        save_and_load_layout.addStretch()
+
         self.left_panel = QWidget()
         self.left_layout = QVBoxLayout(self.left_panel)
         self.left_layout.addWidget(
             self.board, alignment=Qt.AlignmentFlag.AlignCenter)
         self.left_layout.addWidget(button_container)
+        self.left_layout.addWidget(save_and_load_container)
 
         self.right_sidebar = QWidget()
         self.right_sidebar.setFixedWidth(200)
@@ -318,6 +345,12 @@ class SudokuWindow(QMainWindow):
         self.generate_button.clicked.connect(self.reset_metrics)
 
         self.solve_button.clicked.connect(self.run_solver)
+
+        self.save_button.clicked.connect(self.save_puzzle)
+        self.save_button.clicked.connect(self.reset_metrics)
+
+        self.load_button.clicked.connect(self.load_puzzle)
+        self.load_button.clicked.connect(self.reset_metrics)
 
         self.setCentralWidget(container)
 
@@ -510,3 +543,72 @@ class SudokuWindow(QMainWindow):
         else:
             self.puzzle_status.setText("Board status: Cannot solve")
             QMessageBox.warning(self, "ERROR", "This puzzle cannot be solved!")
+
+    def save_puzzle(self):
+        """
+        Save function that will store the current sudoku puzzle visible in a csv format.
+        """
+
+        save_dir = "saved_puzzles"
+        os.makedirs(save_dir, exist_ok=True)
+
+        file_path, _ = QFileDialog.getSaveFileName(
+            self, "Save Puzzle", save_dir, "CSV Files (*.csv)"
+        )
+
+        if file_path:
+            try:
+                board_data = self.board.get_puzzle_data()
+                with open(file_path, 'w') as f:
+                    # Compact way of writing the sudoku puzzle as a comma seperated line
+                    f.write(",".join(str(val)
+                            for row in board_data for val in row) + "\n")
+                QMessageBox.information(
+                    self, "Success", "Puzzle saved successfully!")
+            except Exception as e:
+                QMessageBox.warning(
+                    self, "Error", f"Failed to save file:\n{e}")
+
+    def load_puzzle(self):
+        """
+        Load function that allows the user to use a csv file to display a sudoku puzzle on the GUI.
+        Note: If the user tries to load a puzzle while viewing the wrong grid the GUI will automatically detect this and swap to the correct view.
+        """
+
+        save_dir = "saved_puzzles"
+        os.makedirs(save_dir, exist_ok=True)
+
+        file_path, _ = QFileDialog.getOpenFileName(
+            self, "Load Puzzle", save_dir, "CSV Files (*.csv)"
+        )
+
+        if file_path:
+            try:
+                with open(file_path, 'r') as f:
+                    values = [int(v) for v in f.read().strip().split(',')]
+
+                if len(values) == 81:
+                    loaded_size = 9
+                elif len(values) == 256:
+                    loaded_size = 16
+                else:
+                    raise ValueError(
+                        f"This GUI can only accept 9x9 or 16x16 puzzle")
+
+                # This reshapes the stored list back into a 2D grid.
+                loaded_data = [
+                    values[i * loaded_size:(i + 1) * loaded_size]
+                    for i in range(loaded_size)
+                ]
+
+                # This is responsible to switch the grid size if needed, using the combobox to update the GUI.
+                if self.board.size != loaded_size:
+                    target_text = "16x16 Puzzle" if loaded_size == 16 else "9x9 Puzzle"
+                    self.size_options.setCurrentText(target_text)
+
+                self.board.display_puzzle(loaded_data)
+                self.reset_metrics()
+
+            except Exception as e:
+                QMessageBox.warning(
+                    self, "Error", f"Failed to load the chosen file. Please ensure it is formatted correctly.\n{e}")
