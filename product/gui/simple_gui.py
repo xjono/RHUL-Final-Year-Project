@@ -294,27 +294,39 @@ class SudokuWindow(QMainWindow):
         self.load_button.setFixedSize(150, 45)
         self.load_button.setStyleSheet(blue_button_theme)
 
+        self.clue_label = QLabel("Number of Clues:")
+        self.clue_label.setFont(button_font)
+
+        self.clue_input = QLineEdit()
+        self.clue_input.setFont(button_font)
+        self.clue_input.setFixedSize(60, 45)
+        self.clue_input.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.clue_input.setText("45")
+
         button_layout.addWidget(self.size_options)
         button_layout.addWidget(self.solver_options)
         button_layout.addWidget(self.solve_button)
         button_layout.addWidget(self.clear_button)
         button_layout.addWidget(self.generate_button)
 
-        save_and_load_container = QWidget()
-        save_and_load_layout = QHBoxLayout(save_and_load_container)
-        save_and_load_layout.setContentsMargins(0, 0, 0, 0)
-        save_and_load_layout.setSpacing(15)
-        save_and_load_layout.addStretch()
-        save_and_load_layout.addWidget(self.save_button)
-        save_and_load_layout.addWidget(self.load_button)
-        save_and_load_layout.addStretch()
+        second_button_container = QWidget()
+        second_layout = QHBoxLayout(second_button_container)
+        second_layout.setContentsMargins(0, 0, 0, 0)
+        second_layout.setSpacing(15)
+        second_layout.addStretch()
+        second_layout.addWidget(self.save_button)
+        second_layout.addWidget(self.load_button)
+        second_layout.addSpacing(40)
+        second_layout.addWidget(self.clue_label)
+        second_layout.addWidget(self.clue_input)
+        second_layout.addStretch()
 
         self.left_panel = QWidget()
         self.left_layout = QVBoxLayout(self.left_panel)
         self.left_layout.addWidget(
             self.board, alignment=Qt.AlignmentFlag.AlignCenter)
         self.left_layout.addWidget(button_container)
-        self.left_layout.addWidget(save_and_load_container)
+        self.left_layout.addWidget(second_button_container)
 
         self.right_sidebar = QWidget()
         self.right_sidebar.setFixedWidth(200)
@@ -492,32 +504,31 @@ class SudokuWindow(QMainWindow):
 
         self.board.clear_board()
         size = self.board.size
-        if size == 16:
-            mutator = SudokuMutator(size)
-            new_grid_data = mutator.generate_new_puzzle(target_clues=180)
-            self.board.display_puzzle(new_grid_data.tolist())
+        num_of_cells = size * size
+
+        try:
+            input_clues = int(self.clue_input.text())
+        except Exception as e:
+            QMessageBox.warning(self, "Invalid Clue Count",
+                                f"This input is invalid, must be between 1 and {num_of_cells}.")
             return
 
-        new_grid_data, dataset = get_kaggle_sudoku_puzzle(
-            filename="sudoku_puzzles_test.csv")
+        if not (1 <= input_clues <= num_of_cells):
+            QMessageBox.warning(self, "Invalid Clue Count",
+                                f"Clue count must be between 1 and {num_of_cells} for a {size}x{size} puzzle.")
+            return
 
-        if dataset and size == 9:
-            if new_grid_data is not None:
-                self.board.grid = new_grid_data
-                self.board.display_puzzle(new_grid_data.tolist())
-            else:
-                QMessageBox.warning(
-                    self, "Error", "Could not load puzzle from dataset.")
-        else:
-            # new "unbiased" random puzzle generator
+        if size == 16:
             mutator = SudokuMutator(size)
-            new_grid_data = mutator.generate_new_puzzle(target_clues=45)
+            new_grid_data = mutator.generate_new_puzzle(
+                target_clues=input_clues)
             self.board.display_puzzle(new_grid_data.tolist())
 
-            # old "biased" method - still worth keeping to test single solution
-            # new_grid_data = generate_puzzle()
-            # self.board.grid = new_grid_data
-            # self.board.display_puzzle(new_grid_data.tolist())
+        if size == 9:
+            mutator = SudokuMutator(size)
+            new_grid_data = mutator.generate_new_puzzle(
+                target_clues=input_clues)
+            self.board.display_puzzle(new_grid_data.tolist())
 
     def _solve_z3(self, board_data, size):
         """
@@ -607,6 +618,11 @@ class SudokuWindow(QMainWindow):
                     self.size_options.setCurrentText(target_text)
 
                 self.board.display_puzzle(loaded_data)
+
+                clue_count = sum(
+                    val != 0 for row in loaded_data for val in row)
+                self.clue_input.setText(str(clue_count))
+
                 self.reset_metrics()
 
             except Exception as e:
