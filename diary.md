@@ -4,6 +4,27 @@
 
 
 ---
+06/04/2026
+
+Today I am merging in the last gui-changes I made over the previous week. The project is in a stable and working state to record my project demo video. This new week marks the start of my code freeze. The changes involved adding small visual elements for the GUI to finish the last coding changes mentioned in my previous log. I am at the last stages of my report, revisiting sections and making sure it is of good quality to submit soon. I have enjoyed this module a lot and logging the process really has shown the progress made throughout my academic year :) 
+
+---
+31/03/2026
+
+Having worked on testing the scaled version of sudoku on my test rig I knew it was going to be straightforward to implement in the GUI. It took a couple of tries with fixing and adjusting the GUI and functions but overall this feature is now complete. The 16x16 puzzle is now usable in the GUI and the user can generate puzzles and try solve them with my solvers. A concern is as the puzzle has a much larger domain my solvers will take a considerably more time to solve it. This will be a comment I will need to make in my project video and I will simply demo an "easier" instance to prove its functionality. I am slowly working my way through the last small coding changes needed and have been prioritising my report work.
+
+
+---
+30/03/2026
+
+After a long weekend, I have successfully pushed my analysis script and finished generating the plots for my results. It was initially very challenging to get started with the data visualization, as I was not too familiar with matplotlib and seaborn. However, I now fully understand why these packages are the industry standard for presenting data with professional, high-resolution graphs. Using pandas alongside them really helped me grasp the concepts of data manipulation and made this possible.
+
+This weekend was quite stressful having crunched my data analysis towards the end of my project but was also influenced by an unprecedented hardware failure. Embarassingly enough, my laptop charger failed unexpectedly. I quickly mitigated this by ordering a replacement, and during the downtime, I used a friend's and campus computers to follow tutorials and read documentation on how to properly code and graph my data so I wouldn't loose momentum.
+
+I am now approaching the start of the code freeze next week, so I am slowing down on adding any large features to the GUI. I have a few small usability tweaks left to make, and then my focus will shift to reviewing my code and writing/refining my final reports.
+
+
+---
 26/03/2026
 
 Today I had my final official supervisor meeting. All the final deliverables were addressed, and I have planned out the exact actions needed to finish them. This week will consist of executing those actions and analysing the data I am collecting for my report. I will be focusing on comparing my solvers both theoretically and practically with my test rig, ensuring I highlight their specific pros and cons. I am also planning to use my 5 day extension to add an extra week to my coding development phase. After that, continue with the code freeze as planned to focus writing the report. Finally, support for dynamic sudoku sizes has been added, allowing me to experiment with 4x4 or 16x16 puzzles to observe how my solvers handle scaled puzzles.
