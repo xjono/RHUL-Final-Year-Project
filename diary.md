@@ -4,6 +4,11 @@
 
 
 ---
+06/04/2026
+
+Today I am merging in the last gui-changes I made over the previous week. The project is in a stable and working state to record my project demo video. This new week marks the start of my code freeze. The changes involved adding small visual elements for the GUI to finish the last coding changes mentioned in my previous log. I am at the last stages of my report, revisiting sections and making sure it is of good quality to submit soon. I have enjoyed this module a lot and logging the process really has shown the progress made throughout my academic year :) 
+
+---
 31/03/2026
 
 Having worked on testing the scaled version of sudoku on my test rig I knew it was going to be straightforward to implement in the GUI. It took a couple of tries with fixing and adjusting the GUI and functions but overall this feature is now complete. The 16x16 puzzle is now usable in the GUI and the user can generate puzzles and try solve them with my solvers. A concern is as the puzzle has a much larger domain my solvers will take a considerably more time to solve it. This will be a comment I will need to make in my project video and I will simply demo an "easier" instance to prove its functionality. I am slowly working my way through the last small coding changes needed and have been prioritising my report work.
