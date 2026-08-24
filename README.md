@@ -17,7 +17,7 @@ My project will have the basic requirements for any sudoku puzzle but will be fo
 ## Installation
 1. To clone my project repository, choose a location and in any terminal run:
     ```
-    git clone https://gitlab.cim.rhul.ac.uk/zlac181/PROJECT.git
+    git clone https://github.com/xjono/RHUL-Final-Year-Project.git
     ```
 2. To ensure you can run everything with no issues it is strongly recommended to make and use a virtual environment. 
     ```
